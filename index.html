@@ -387,19 +387,39 @@
     /* Cartes Info Clé */
     .card {
       border-radius: 16px;
-      padding: 1.65rem;
+      padding: 1.75rem;
       min-width: 0;
     }
     .white .card { background: var(--ice); border: 1px solid #D0E3FA; }
     .blue .card { background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.24); }
 
-    .kpi { font-size: clamp(1.75rem, 2.8vw, 2.25rem); font-weight: 900; line-height: 1.1; margin-bottom: 0.3rem; }
+    .kpi { font-size: clamp(1.75rem, 2.8vw, 2.25rem); font-weight: 900; line-height: 1.1; margin-bottom: 0.35rem; }
     .white .kpi { color: var(--blue); }
     .blue .kpi { color: #7DD3FC; }
 
-    .list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin-top: 0.9rem; font-size: 0.92rem; }
-    .list li { display: flex; gap: 0.55rem; align-items: flex-start; }
-    .list li::before { content: "✦"; font-weight: 900; flex-shrink: 0; }
+    /* LISTES : flux naturel du texte */
+    .list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 0.95rem;
+      font-size: 0.93rem;
+      line-height: 1.55;
+    }
+    .list li {
+      position: relative;
+      padding-left: 1.35rem;
+      display: block;
+    }
+    .list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 0.02em;
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
     .white .list li::before { color: var(--blue); }
     .blue .list li::before { color: #7DD3FC; }
 
@@ -553,7 +573,7 @@
 
       .boxes-2, .stakeholders-grid, .comic-en-grid { grid-template-columns: 1fr; }
       .expert-card.wide { grid-column: span 1; }
-      .card { padding: 1.25rem; }
+      .card { padding: 1.3rem; }
 
       .board-frame { padding: 0.45rem; }
       .zoom-pill { font-size: 0.7rem; padding: 0.28rem 0.65rem; bottom: 10px; right: 10px; }
@@ -660,7 +680,7 @@
         <div class="boxes-2">
           <div><div class="kpi">$39B</div><div style="font-size:0.8rem;color:var(--slate);font-weight:600;" data-i18n="kpi_1">Marché « Voir &amp; Soigner » (2032)</div></div>
           <div><div class="kpi">83 %</div><div style="font-size:0.8rem;color:var(--slate);font-weight:600;" data-i18n="kpi_2">Survie à S10 (vs 33 % anticorps)</div></div>
-          <div><div class="kpi">500 k€</div><div style="font-size:0.8rem;color:var(--slate);font-weight:600;" data-i18n="kpi_3">Tour relais BSA AIR (-20 %)</div></div>
+          <div><div class="kpi">500 k€</div><div style="font-size:0.8rem;color:var(--slate);font-weight:600;" data-i18n="kpi_3">Tour relais (accord BSA AIR, -20 %)</div></div>
           <div><div class="kpi">10 M€</div><div style="font-size:0.8rem;color:var(--slate);font-weight:600;" data-i18n="kpi_4">Tour Seed · 24 mois de visibilité</div></div>
         </div>
       </div>
@@ -708,19 +728,19 @@
       <div class="card">
         <span class="eyebrow" data-i18n="mkt_eye">Opportunité Marché</span>
         <h2 data-i18n="mkt_title">Aucun traitement ciblé équivalent approuvé aujourd'hui</h2>
-        <div class="kpi">506 M€/an</div>
+        <div class="kpi">506 M€/an <span style="font-size:1.05rem;font-weight:700;color:var(--slate);">(≈ 550 M$/an)</span></div>
         <div style="font-size:0.88rem;color:var(--slate);font-weight:600;" data-i18n="mkt_sub">Potentiel de chiffre d'affaires annuel avec seulement 2 % de part de marché (Europe + États-Unis).</div>
       </div>
       <div class="boxes-2">
         <div class="mini-box">
           <h4 data-i18n="mkt_p_title">Cancer du Pancréas</h4>
           <p style="font-size:0.86rem;color:var(--slate);margin-bottom:0.5rem;" data-i18n="mkt_p_desc">Taux de survie à 5 ans de seulement <strong>13 %</strong>. ~136 000 patients/an non opérables.</p>
-          <strong style="color:var(--blue);">$3.69B &rarr; $12.05B (2035) · 326 M€/an</strong>
+          <strong style="color:var(--blue);">$3.69B &rarr; $12.05B (2035) · 326 M€/an (≈ 355 M$/an)</strong>
         </div>
         <div class="mini-box">
           <h4 data-i18n="mkt_o_title">Cancer de l'Ovaire</h4>
           <p style="font-size:0.86rem;color:var(--slate);margin-bottom:0.5rem;" data-i18n="mkt_o_desc">~75 000 patientes/an diagnostiquées au stade avancé avec rechutes fréquentes.</p>
-          <strong style="color:var(--blue);">$4.65B &rarr; $7.82B (2034) · 180 M€/an</strong>
+          <strong style="color:var(--blue);">$4.65B &rarr; $7.82B (2034) · 180 M€/an (≈ 195 M$/an)</strong>
         </div>
       </div>
     </div>
@@ -755,7 +775,7 @@
         <div style="font-weight:700;margin-bottom:0.8rem;" data-i18n="bd2_sub">plus de charge radioactive et de têtes chercheuses par particule que les traitements actuels.</div>
         <ul class="list" data-i18n="bd2_list">
           <li><strong>Coquille étanche (Cœur/Coquille) :</strong> garde les résidus radioactifs piégés à l'intérieur pour protéger les organes sains.</li>
-          <li><strong>Voir &amp; Soigner (Théranostique) :</strong> détruire la tumeur (<sup>225</sup>Ac) et suivre sa position en direct par imagerie médicale (<sup>89</sup>Zr).</li>
+          <li><strong>Voir &amp; Soigner (Théranostique) :</strong> détruire la tumeur (Actinium-225) et suivre sa position en direct par imagerie médicale (Zirconium-89).</li>
         </ul>
       </div>
     </div>
@@ -809,7 +829,7 @@
         <div class="kpi" data-i18n="bd3_kpi">2x plus de dose tolérée</div>
         <div style="font-weight:700;margin-bottom:0.8rem;" data-i18n="bd3_sub">sans chute dangereuse des globules blancs (leucopénie), contrairement aux anticorps radiomarqués.</div>
         <ul class="list" data-i18n="bd3_list">
-          <li><strong>Efficacité supérieure :</strong> 83 % de survie avec Aken (37 kBq) contre 33 % avec un anticorps radiomarqué (18,5 kBq) et 0 % sans traitement (modèle cancer de l'ovaire).</li>
+          <li><strong>Efficacité supérieure :</strong> 83 % de survie avec Aken (dose double : 37 kBq) contre 33 % avec un anticorps radiomarqué (18,5 kBq) et 0 % sans traitement (modèle cancer de l'ovaire).</li>
           <li><strong>Ciblage tumoral rapide :</strong> ~9x plus d'accumulation dans la tumeur dès 24h après injection intraveineuse (détectable jusqu'à 10 jours).</li>
         </ul>
       </div>
@@ -821,17 +841,17 @@
     <div class="container grid-1-2 reveal">
       <div class="card">
         <span class="eyebrow" data-i18n="dat_eye">Preuve Scientifique</span>
-        <h2 data-i18n="dat_title">Résultats sur modèle de cancer de l'ovaire (SK-OV-3)</h2>
+        <h2 data-i18n="dat_title">Résultats précliniques sur le cancer de l'ovaire</h2>
         <div class="kpi">p &lt; 0,05</div>
         <div style="font-size:0.86rem;color:var(--slate);margin-bottom:0.8rem;" data-i18n="dat_sub">La croissance tumorale reste maîtrisée jusqu'à la semaine 10.</div>
         <ul class="list" data-i18n="dat_list">
-          <li><strong>Traitement (<sup>225</sup>Ac en injection locale IP) :</strong> 83 % de survie à la semaine 10 (6 à 10 souris par groupe).</li>
-          <li><strong>Ciblage sanguin (<sup>89</sup>Zr en intraveineuse IV) :</strong> ~9x plus de concentration dans la tumeur dès 24h.</li>
+          <li><strong>Traitement (Actinium-225 en injection locale IP) :</strong> 83 % de survie à la semaine 10 (6 à 10 souris par groupe).</li>
+          <li><strong>Ciblage sanguin (Zirconium-89 en intraveineuse IV) :</strong> ~9x plus de concentration dans la tumeur dès 24h.</li>
         </ul>
       </div>
       <div class="vis-frame" onclick="zoomImg('graphiques.png')">
         <div class="scan-beam"></div>
-        <img src="graphiques.png" alt="Graphiques précliniques SK-OV-3" />
+        <img src="graphiques.png" alt="Graphiques précliniques" />
         <span class="zoom-pill" data-i18n="zoom_curves">Zoom courbes</span>
       </div>
     </div>
@@ -919,7 +939,7 @@
         <div class="card">
           <div style="font-size:0.75rem;font-weight:800;color:#7DD3FC;" data-i18n="ex_w1_tag">FENÊTRE 1 · PRÊT POUR L'ESSAI CLINIQUE (2029–2030)</div>
           <h3 style="margin:0.35rem 0;" data-i18n="ex_w1_val">1,0 Md$ à la signature (jusqu'à 1,75 Md$)</h3>
-          <p style="font-size:0.86rem;opacity:0.9;" data-i18n="ex_w1_desc">Exemple comparable : rachat de <strong>Mariana Oncology par Novartis</strong> (2024, technologie Ac-225).</p>
+          <p style="font-size:0.86rem;opacity:0.9;" data-i18n="ex_w1_desc">Exemple comparable : rachat de <strong>Mariana Oncology par Novartis</strong> (2024, technologie Actinium-225).</p>
         </div>
         <div class="card">
           <div style="font-size:0.75rem;font-weight:800;color:#7DD3FC;" data-i18n="ex_w2_tag">FENÊTRE 2 · PREMIÈRES DONNÉES PATIENTS (~2031)</div>
@@ -953,7 +973,7 @@
       </div>
 
       <div class="card">
-        <span class="eyebrow" data-i18n="bd6_eye">06 · Tour Relais (BSA AIR)</span>
+        <span class="eyebrow" data-i18n="bd6_eye">06 · Tour Relais (Accord BSA AIR)</span>
         <h2 data-i18n="bd6_title">500 k€ extensibles à 1 M€</h2>
         <div class="kpi">-20 %</div>
         <div style="font-weight:700;margin-bottom:0.8rem;" data-i18n="bd6_sub">de réduction garantie sur le prix des actions lors du tour Seed de 10 M€.</div>
@@ -1088,7 +1108,7 @@
     <div class="modal-card">
       <span class="eyebrow" style="background:rgba(30,136,229,0.1);color:var(--blue);" data-i18n="mod_eye">Échanger avec Aken Medical</span>
       <h3 style="font-size:1.45rem;margin-bottom:0.35rem;">Laila Quere, PhD</h3>
-      <p style="color:var(--slate);font-size:0.9rem;margin-bottom:1.25rem;" data-i18n="mod_sub">CEO &amp; Co-Fondatrice — Tour relais BSA AIR (500 k€ – 1 M€)</p>
+      <p style="color:var(--slate);font-size:0.9rem;margin-bottom:1.25rem;" data-i18n="mod_sub">CEO &amp; Co-Fondatrice — Tour relais (accord d'investissement rapide BSA AIR, 500 k€ – 1 M€)</p>
       <div style="display:flex;flex-direction:column;gap:0.65rem;">
         <a href="mailto:laila.quere@akenmedical.com?subject=Rencontre%20-%20Aken%20Medical" class="btn btn-primary" style="padding:0.85rem;" data-i18n="mod_mail">
           Email : laila.quere@akenmedical.com
@@ -1122,7 +1142,7 @@
         hero_btn2: "Rencontrer Laila",
         kpi_1: "Marché « Voir & Soigner » (2032)",
         kpi_2: "Survie à S10 (vs 33 % anticorps)",
-        kpi_3: "Tour relais BSA AIR (-20 %)",
+        kpi_3: "Tour relais (accord BSA AIR, -20 %)",
         kpi_4: "Tour Seed · 24 mois de visibilité",
         zoom: "Toucher pour zoomer",
         zoom_curves: "Zoom courbes",
@@ -1143,7 +1163,7 @@
         bd2_eye: "02 · Technologie",
         bd2_title: "50 nanomètres : 1 000x plus fine qu'un cheveu",
         bd2_sub: "plus de charge radioactive et de têtes chercheuses par particule que les traitements actuels.",
-        bd2_list: "<li><strong>Coquille étanche (Cœur/Coquille) :</strong> garde les résidus radioactifs piégés à l'intérieur pour protéger les organes sains.</li><li><strong>Voir &amp; Soigner (Théranostique) :</strong> détruire la tumeur (<sup>225</sup>Ac) et suivre sa position en direct par imagerie médicale (<sup>89</sup>Zr).</li>",
+        bd2_list: "<li><strong>Coquille étanche (Cœur/Coquille) :</strong> garde les résidus radioactifs piégés à l'intérieur pour protéger les organes sains.</li><li><strong>Voir &amp; Soigner (Théranostique) :</strong> détruire la tumeur (Actinium-225) et suivre sa position en direct par imagerie médicale (Zirconium-89).</li>",
         mol_eye: "Architecture Brevetée",
         mol_title: "La Nanoparticule Cœur / Coquille 50 nm",
         mol_list: "<li><strong>Charge haute densité :</strong> transporte ~10x plus d'atomes actifs qu'un anticorps classique.</li><li><strong>Zéro fuite vers les reins :</strong> la coquille bloque la dispersion des résidus radioactifs dans l'organisme.</li><li><strong>Ciblage multipoint :</strong> 10x plus de têtes chercheuses (ligands) en surface pour s'ancrer solidement à la tumeur.</li>",
@@ -1151,11 +1171,11 @@
         bd3_title: "83 % de survie à la semaine 10",
         bd3_kpi: "2x plus de dose tolérée",
         bd3_sub: "sans chute dangereuse des globules blancs (leucopénie), contrairement aux anticorps radiomarqués.",
-        bd3_list: "<li><strong>Efficacité supérieure :</strong> 83 % de survie avec Aken (37 kBq) contre 33 % avec un anticorps radiomarqué (18,5 kBq) et 0 % sans traitement (modèle cancer de l'ovaire).</li><li><strong>Ciblage tumoral rapide :</strong> ~9x plus d'accumulation dans la tumeur dès 24h après injection intraveineuse (détectable jusqu'à 10 jours).</li>",
+        bd3_list: "<li><strong>Efficacité supérieure :</strong> 83 % de survie avec Aken (dose double : 37 kBq) contre 33 % avec un anticorps radiomarqué (18,5 kBq) et 0 % sans traitement (modèle cancer de l'ovaire).</li><li><strong>Ciblage tumoral rapide :</strong> ~9x plus d'accumulation dans la tumeur dès 24h après injection intraveineuse (détectable jusqu'à 10 jours).</li>",
         dat_eye: "Preuve Scientifique",
-        dat_title: "Résultats sur modèle de cancer de l'ovaire (SK-OV-3)",
+        dat_title: "Résultats précliniques sur le cancer de l'ovaire",
         dat_sub: "La croissance tumorale reste maîtrisée jusqu'à la semaine 10.",
-        dat_list: "<li><strong>Traitement (<sup>225</sup>Ac en injection locale IP) :</strong> 83 % de survie à la semaine 10 (6 à 10 souris par groupe).</li><li><strong>Ciblage sanguin (<sup>89</sup>Zr en intraveineuse IV) :</strong> ~9x plus de concentration dans la tumeur dès 24h.</li>",
+        dat_list: "<li><strong>Traitement (Actinium-225 en injection locale IP) :</strong> 83 % de survie à la semaine 10 (6 à 10 souris par groupe).</li><li><strong>Ciblage sanguin (Zirconium-89 en intraveineuse IV) :</strong> ~9x plus de concentration dans la tumeur dès 24h.</li>",
         bd4_eye: "04 · Scalabilité & Brevets",
         bd4_title: "Une plateforme modulaire brevetée (« Plug-and-Play »)",
         bd4_kpi: "2 Brevets",
@@ -1169,11 +1189,11 @@
         ex_sub: "Valorisation observée lors des acquisitions comparables avant même les grands essais de Phase 3.",
         ex_w1_tag: "FENÊTRE 1 · PRÊT POUR L'ESSAI CLINIQUE (2029–2030)",
         ex_w1_val: "1,0 Md$ à la signature (jusqu'à 1,75 Md$)",
-        ex_w1_desc: "Exemple comparable : rachat de <strong>Mariana Oncology par Novartis</strong> (2024, technologie Ac-225).",
+        ex_w1_desc: "Exemple comparable : rachat de <strong>Mariana Oncology par Novartis</strong> (2024, technologie Actinium-225).",
         ex_w2_tag: "FENÊTRE 2 · PREMIÈRES DONNÉES PATIENTS (~2031)",
         ex_w2_val: "~2,0 Md$ à la signature (2,4 Md$ au total)",
         ex_w2_desc: "Exemple comparable : rachat de <strong>Fusion Pharma par AstraZeneca</strong> (2024).",
-        bd6_eye: "06 · Tour Relais (BSA AIR)",
+        bd6_eye: "06 · Tour Relais (Accord BSA AIR)",
         bd6_title: "500 k€ extensibles à 1 M€",
         bd6_sub: "de réduction garantie sur le prix des actions lors du tour Seed de 10 M€.",
         bd6_list: "<li><strong>Palier 500 k€ (Base) :</strong> finalisation des études d'efficacité, suivi de sécurité à 6 mois et trésorerie assurée jusqu'à l'audit (due diligence) du tour de 10 M€.</li><li><strong>Palier 1 M€ (Accélération) :</strong> recrutement de 3 chercheurs R&amp;D et lancement en parallèle de nouvelles études animales.</li>",
@@ -1203,7 +1223,7 @@
         ex_p10_d: "Chercheuse en radiobiologie & tests précliniques",
         footer_sub: "Radiothérapie Interne Ciblée de Nouvelle Génération",
         mod_eye: "Échanger avec Aken Medical",
-        mod_sub: "CEO & Co-Fondatrice — Tour relais BSA AIR (500 k€ – 1 M€)",
+        mod_sub: "CEO & Co-Fondatrice — Tour relais (accord d'investissement rapide BSA AIR, 500 k€ – 1 M€)",
         mod_mail: "Email : laila.quere@akenmedical.com",
         mod_web: "Visiter www.akenmedical.com",
         mod_close: "Fermer"
@@ -1223,7 +1243,7 @@
         hero_btn2: "Meet Laila",
         kpi_1: '"See & Treat" market by 2032',
         kpi_2: "W10 survival (vs. 33% antibody)",
-        kpi_3: "French SAFE / BSA AIR (-20%)",
+        kpi_3: "Bridge round (French SAFE / BSA AIR, -20%)",
         kpi_4: "Seed round · 24-month runway",
         zoom: "Tap to zoom",
         zoom_curves: "Zoom curves",
@@ -1244,7 +1264,7 @@
         bd2_eye: "02 · Technology",
         bd2_title: "50 Nanometers: ~1,000x Thinner Than a Hair",
         bd2_sub: "higher radioactive payload and targeting molecules per particle than existing treatments.",
-        bd2_list: "<li><strong>Sealed shell (Core/Shell):</strong> traps radioactive decay byproducts inside to protect healthy organs.</li><li><strong>See &amp; Treat (Theranostics):</strong> destroy the tumor (<sup>225</sup>Ac) and track its exact location via medical imaging (<sup>89</sup>Zr).</li>",
+        bd2_list: "<li><strong>Sealed shell (Core/Shell):</strong> traps radioactive decay byproducts inside to protect healthy organs.</li><li><strong>See &amp; Treat (Theranostics):</strong> destroy the tumor (Actinium-225) and track its exact location via medical imaging (Zirconium-89).</li>",
         mol_eye: "Patented Architecture",
         mol_title: "The 50nm Core / Shell Nanoparticle",
         mol_list: "<li><strong>High-density payload:</strong> carries ~10x more active radioactive atoms than a conventional antibody.</li><li><strong>Zero kidney leakage:</strong> the outer shell prevents radioactive byproducts from spreading in the body.</li><li><strong>Multi-point targeting:</strong> 10x more surface homing molecules (ligands) to anchor firmly onto the tumor.</li>",
@@ -1252,11 +1272,11 @@
         bd3_title: "83% Overall Survival at Week 10",
         bd3_kpi: "2x Higher Tolerated Dose",
         bd3_sub: "without the dangerous drop in white blood cells (leukopenia) seen with radiolabeled antibodies.",
-        bd3_list: "<li><strong>Superior efficacy:</strong> 83% survival with Aken (37 kBq) vs. 33% with a radiolabeled antibody (18.5 kBq) and 0% untreated (ovarian cancer model).</li><li><strong>Rapid tumor homing:</strong> ~9x higher accumulation inside the tumor at 24h post-IV injection (detectable up to 10 days).</li>",
+        bd3_list: "<li><strong>Superior efficacy:</strong> 83% survival with Aken (double dose: 37 kBq) vs. 33% with a radiolabeled antibody (18.5 kBq) and 0% untreated (ovarian cancer model).</li><li><strong>Rapid tumor homing:</strong> ~9x higher accumulation inside the tumor at 24h post-IV injection (detectable up to 10 days).</li>",
         dat_eye: "Scientific Proof",
-        dat_title: "Results in Ovarian Cancer Model (SK-OV-3)",
+        dat_title: "Preclinical Results in Ovarian Cancer",
         dat_sub: "Tumor growth remains controlled through week 10.",
-        dat_list: "<li><strong>Treatment (<sup>225</sup>Ac local IP injection):</strong> 83% survival at week 10 (6–10 mice per group).</li><li><strong>Bloodstream targeting (<sup>89</sup>Zr intravenous IV):</strong> ~9x higher concentration in the tumor at 24h.</li>",
+        dat_list: "<li><strong>Treatment (Actinium-225 local IP injection):</strong> 83% survival at week 10 (6–10 mice per group).</li><li><strong>Bloodstream targeting (Zirconium-89 intravenous IV):</strong> ~9x higher concentration in the tumor at 24h.</li>",
         bd4_eye: "04 · Scalability & Patents",
         bd4_title: 'A Patented Modular Platform ("Plug-and-Play")',
         bd4_kpi: "2 Patents",
@@ -1270,7 +1290,7 @@
         ex_sub: "Valuations seen in comparable buyouts even before large Phase 3 clinical trials.",
         ex_w1_tag: "WINDOW 1 · READY FOR HUMAN TRIALS (2029–2030)",
         ex_w1_val: "$1.0B upfront (up to $1.75B)",
-        ex_w1_desc: "Comparable deal: <strong>Novartis acquires Mariana Oncology</strong> (2024, Ac-225 platform).",
+        ex_w1_desc: "Comparable deal: <strong>Novartis acquires Mariana Oncology</strong> (2024, Actinium-225 platform).",
         ex_w2_tag: "WINDOW 2 · FIRST PATIENT DATA (~2031)",
         ex_w2_val: "~$2.0B upfront ($2.4B total)",
         ex_w2_desc: "Comparable deal: <strong>AstraZeneca acquires Fusion Pharma</strong> (2024).",
@@ -1304,7 +1324,7 @@
         ex_p10_d: "Research scientist in radiobiology & preclinical testing",
         footer_sub: "Next-Generation Targeted Internal Radiotherapy",
         mod_eye: "Connect with Aken Medical",
-        mod_sub: "CEO & Co-Founder — Bridge Round (€500k – €1M)",
+        mod_sub: "CEO & Co-Founder — Bridge Round (BSA AIR / French SAFE, €500k – €1M)",
         mod_mail: "Email: laila.quere@akenmedical.com",
         mod_web: "Visit www.akenmedical.com",
         mod_close: "Close"
