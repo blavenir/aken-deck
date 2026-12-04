@@ -448,6 +448,20 @@
     }
     .mini-box h4 { color: var(--blue-dark); font-size: 1rem; margin-bottom: 0.35rem; }
 
+    /* Barres d'allocation des fonds */
+    .alloc-bar {
+      height: 7px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.45rem 0 0.55rem;
+    }
+    .alloc-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      border-radius: 999px;
+    }
+
     /* Parties prenantes expertes */
     .stakeholders-grid {
       display: grid;
@@ -657,7 +671,7 @@
         <a href="#molecule" data-sec="molecule" data-i18n="nav_2">2. Technologie 50nm</a>
         <a href="#data" data-sec="data" data-i18n="nav_3">3. Preuve préclinique</a>
         <a href="#bd4" data-sec="bd4" data-i18n="nav_4">4. Brevets &amp; Jalons</a>
-        <a href="#bd6" data-sec="bd6" data-i18n="nav_5">5. Financement</a>
+        <a href="#allocation" data-sec="allocation" data-i18n="nav_5">5. Financement</a>
         <a href="#team" data-sec="team" data-i18n="nav_6">6. Équipe &amp; Partenaires</a>
       </nav>
 
@@ -937,11 +951,65 @@
     </div>
   </section>
 
-  <!-- BD 5 (BLANC) -->
-  <section id="bd5" class="band white">
+  <!-- NOUVELLE SECTION INTERCALÉE : ALLOCATION DES FONDS & LEVÉE SEED 10 M€ (BLANC) -->
+  <section id="allocation" class="band white">
+    <div class="container grid-1-2 reveal">
+      <div class="card">
+        <span class="eyebrow" data-i18n="al_eye">Allocation des Fonds · Tour Seed</span>
+        <h2 data-i18n="al_title">681 k€ sécurisés · 10 M€ recherchés</h2>
+        <div class="kpi" data-i18n="al_kpi">24 mois</div>
+        <div style="font-size:0.88rem;color:var(--slate);font-weight:600;margin-bottom:0.85rem;" data-i18n="al_sub">de visibilité financière (runway) pour atteindre les données réglementaires pré-cliniques.</div>
+        <ul class="list" data-i18n="al_list">
+          <li><strong>Déjà sécurisés (681 k€) :</strong> Grand Prix i-Lab 2025 (subvention de 500 k€) + premiers engagements BSA AIR.</li>
+          <li><strong>Objectif du tour (10 M€) :</strong> verrouiller le candidat médicament et valider sa production industrielle aux normes pharmaceutiques.</li>
+        </ul>
+      </div>
+
+      <div class="boxes-2">
+        <div class="mini-box">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <h4 data-i18n="al_b1_t">R&amp;D &amp; Validation</h4>
+            <strong style="color:var(--blue);font-size:1.1rem;">30,9 %</strong>
+          </div>
+          <div class="alloc-bar"><div class="alloc-fill" style="width:30.9%;"></div></div>
+          <p style="font-size:0.84rem;color:var(--slate);" data-i18n="al_b1_d">Efficacité par voie intraveineuse (IV), distribution dans l'organisme, sélection du candidat principal et extension des brevets.</p>
+        </div>
+
+        <div class="mini-box">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <h4 data-i18n="al_b2_t">Réglementaire &amp; Production</h4>
+            <strong style="color:var(--blue);font-size:1.1rem;">28,0 %</strong>
+          </div>
+          <div class="alloc-bar"><div class="alloc-fill" style="width:28%;"></div></div>
+          <p style="font-size:0.84rem;color:var(--slate);" data-i18n="al_b2_d">Industrialisation du procédé 50 nm (CMC), stratégie réglementaire et premières études par des laboratoires agréés (CRO).</p>
+        </div>
+
+        <div class="mini-box">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <h4 data-i18n="al_b3_t">Équipe (11 personnes)</h4>
+            <strong style="color:var(--blue);font-size:1.1rem;">21,1 %</strong>
+          </div>
+          <div class="alloc-bar"><div class="alloc-fill" style="width:21.1%;"></div></div>
+          <p style="font-size:0.84rem;color:var(--slate);" data-i18n="al_b3_d">Recrutements clés en chimie, radiobiologie et développement pharmaceutique (11 équivalents temps plein).</p>
+        </div>
+
+        <div class="mini-box">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <h4 data-i18n="al_b4_t">Business &amp; Opérations</h4>
+            <strong style="color:var(--blue);font-size:1.1rem;">20,0 %</strong>
+          </div>
+          <div class="alloc-bar"><div class="alloc-fill" style="width:20%;"></div></div>
+          <p style="font-size:0.84rem;color:var(--slate);" data-i18n="al_b4_d">Partenariats industriels, propriété intellectuelle, juridique, comptabilité et frais généraux.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BD 5 (BLEU AKEN) -->
+  <section id="bd5" class="band blue">
     <div class="container grid-2-1 reveal">
       <div class="board-wrapper">
-        <div class="board-frame" style="border-color:var(--border);" onclick="zoomImg('bd5.jpeg')">
+        <div class="board-frame" onclick="zoomImg('bd5.jpeg')">
           <div class="scan-beam"></div>
           <img src="bd5.jpeg" alt="Planche 5 - Équipe et jalons 2030" />
           <span class="zoom-pill" data-i18n="zoom">Toucher pour zoomer</span>
@@ -971,35 +1039,35 @@
     </div>
   </section>
 
-  <!-- SLIDE 4 : STRATÉGIE DE SORTIE M&A (BLEU AKEN) -->
-  <section id="exit" class="band blue">
+  <!-- SLIDE 4 : STRATÉGIE DE SORTIE M&A (BLANC) -->
+  <section id="exit" class="band white">
     <div class="container grid-1-2 reveal">
       <div class="card">
         <span class="eyebrow" data-i18n="ex_eye">Stratégie de Sortie</span>
         <h2 data-i18n="ex_title">Plus de 25 Md$ investis en rachats par les grands laboratoires</h2>
         <div class="kpi">1,1 Md$ – 2,4 Md$</div>
-        <div style="font-size:0.9rem;opacity:0.92;" data-i18n="ex_sub">Valorisation observée lors des acquisitions comparables avant même les grands essais de Phase 3.</div>
+        <div style="font-size:0.9rem;color:var(--slate);" data-i18n="ex_sub">Valorisation observée lors des acquisitions comparables avant même les grands essais de Phase 3.</div>
       </div>
       <div class="boxes-2">
-        <div class="card">
-          <div style="font-size:0.75rem;font-weight:800;color:#7DD3FC;" data-i18n="ex_w1_tag">FENÊTRE 1 · PRÊT POUR L'ESSAI CLINIQUE (2029–2030)</div>
-          <h3 style="margin:0.35rem 0;" data-i18n="ex_w1_val">1,0 Md$ à la signature (jusqu'à 1,75 Md$)</h3>
-          <p style="font-size:0.86rem;opacity:0.9;" data-i18n="ex_w1_desc">Exemple comparable : rachat de <strong>Mariana Oncology par Novartis</strong> (2024, technologie Actinium-225).</p>
+        <div class="mini-box">
+          <div style="font-size:0.75rem;font-weight:800;color:var(--blue);" data-i18n="ex_w1_tag">FENÊTRE 1 · PRÊT POUR L'ESSAI CLINIQUE (2029–2030)</div>
+          <h3 style="margin:0.35rem 0;color:var(--blue-dark);" data-i18n="ex_w1_val">1,0 Md$ à la signature (jusqu'à 1,75 Md$)</h3>
+          <p style="font-size:0.86rem;color:var(--slate);" data-i18n="ex_w1_desc">Exemple comparable : rachat de <strong>Mariana Oncology par Novartis</strong> (2024, technologie Actinium-225).</p>
         </div>
-        <div class="card">
-          <div style="font-size:0.75rem;font-weight:800;color:#7DD3FC;" data-i18n="ex_w2_tag">FENÊTRE 2 · PREMIÈRES DONNÉES PATIENTS (~2031)</div>
-          <h3 style="margin:0.35rem 0;" data-i18n="ex_w2_val">~2,0 Md$ à la signature (2,4 Md$ au total)</h3>
-          <p style="font-size:0.86rem;opacity:0.9;" data-i18n="ex_w2_desc">Exemple comparable : rachat de <strong>Fusion Pharma par AstraZeneca</strong> (2024).</p>
+        <div class="mini-box">
+          <div style="font-size:0.75rem;font-weight:800;color:var(--blue);" data-i18n="ex_w2_tag">FENÊTRE 2 · PREMIÈRES DONNÉES PATIENTS (~2031)</div>
+          <h3 style="margin:0.35rem 0;color:var(--blue-dark);" data-i18n="ex_w2_val">~2,0 Md$ à la signature (2,4 Md$ au total)</h3>
+          <p style="font-size:0.86rem;color:var(--slate);" data-i18n="ex_w2_desc">Exemple comparable : rachat de <strong>Fusion Pharma par AstraZeneca</strong> (2024).</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- BD 6 (BLANC) -->
-  <section id="bd6" class="band white">
+  <!-- BD 6 (BLEU AKEN) -->
+  <section id="bd6" class="band blue">
     <div class="container grid-2-1 reveal">
       <div class="board-wrapper">
-        <div class="board-frame" style="border-color:var(--border);" onclick="zoomImg('bd6.png')">
+        <div class="board-frame" onclick="zoomImg('bd6.png')">
           <div class="scan-beam"></div>
           <img src="bd6.png" alt="Planche 6 - Tour relais BSA AIR" />
           <span class="zoom-pill" data-i18n="zoom">Toucher pour zoomer</span>
@@ -1031,7 +1099,7 @@
   </section>
 
   <!-- SLIDE FINALE : PARTIES PRENANTES EXPERTES + PHOTO TEAM + PARTENAIRES ZOOMABLES (BLEU AKEN) -->
-  <section id="team" class="band blue">
+  <section id="team" class="band blue" style="border-top:1px solid rgba(255,255,255,0.18);">
     <div class="container reveal">
       <div class="grid-1-2">
         <div class="card">
@@ -1233,6 +1301,19 @@
         bd4_kpi: "2 Brevets",
         bd4_sub: "délivrés en France (2023) avec extension internationale (PCT : US, Europe, Chine, Canada, Australie).",
         bd4_list: "<li><strong>Multi-cancers :</strong> un même procédé de fabrication adaptable au pancréas, à l'ovaire ou au poumon.</li><li><strong>Licence mondiale exclusive :</strong> accordée par l'Université de Montpellier sur toute l'oncologie.</li>",
+        al_eye: "Allocation des Fonds · Tour Seed",
+        al_title: "681 k€ sécurisés · 10 M€ recherchés",
+        al_kpi: "24 mois",
+        al_sub: "de visibilité financière (runway) pour atteindre les données réglementaires pré-cliniques.",
+        al_list: "<li><strong>Déjà sécurisés (681 k€) :</strong> Grand Prix i-Lab 2025 (subvention de 500 k€) + premiers engagements BSA AIR.</li><li><strong>Objectif du tour (10 M€) :</strong> verrouiller le candidat médicament et valider sa production industrielle aux normes pharmaceutiques.</li>",
+        al_b1_t: "R&D & Validation",
+        al_b1_d: "Efficacité par voie intraveineuse (IV), distribution dans l'organisme, sélection du candidat principal et extension des brevets.",
+        al_b2_t: "Réglementaire & Production",
+        al_b2_d: "Industrialisation du procédé 50 nm (CMC), stratégie réglementaire et premières études par des laboratoires agréés (CRO).",
+        al_b3_t: "Équipe (11 personnes)",
+        al_b3_d: "Recrutements clés en chimie, radiobiologie et développement pharmaceutique (11 équivalents temps plein).",
+        al_b4_t: "Business & Opérations",
+        al_b4_d: "Partenariats industriels, propriété intellectuelle, juridique, comptabilité et frais généraux.",
         bd5_eye: "05 · Feuille de Route",
         bd5_title: "Du Grand Prix i-Lab 2025 aux premiers essais chez l'homme (2030)",
         bd5_list: "<li><strong>Fin 2027 (T4) :</strong> sélection définitive du candidat médicament principal.</li><li><strong>Mi-2028 (T3) :</strong> validation de la production industrielle aux normes pharmaceutiques (CMC / GMP).</li><li><strong>Fin 2028 &rarr; 2030 :</strong> études réglementaires (CRO), levée Série A (mi-2029) et autorisation d'essai clinique sur l'homme (dépôt IND).</li>",
@@ -1336,6 +1417,19 @@
         bd4_kpi: "2 Patents",
         bd4_sub: "granted in France (2023) with international extension (PCT: US, Europe, China, Canada, Australia).",
         bd4_list: "<li><strong>Multi-cancer versatility:</strong> a single manufacturing process adaptable to pancreatic, ovarian or lung tumors.</li><li><strong>Exclusive worldwide license:</strong> granted by the University of Montpellier across all oncology indications.</li>",
+        al_eye: "Allocation of Funds · Seed Round",
+        al_title: "€681k Secured · €10M Ask",
+        al_kpi: "24 Months",
+        al_sub: "runway to deliver preclinical regulatory data ahead of human trials.",
+        al_list: "<li><strong>Already secured (€681k):</strong> i-Lab 2025 Grand Prix (€500k national grant) + initial BSA AIR bridge commitments.</li><li><strong>Use of €10M Seed round:</strong> lock the lead drug candidate and validate pharmaceutical-grade manufacturing.</li>",
+        al_b1_t: "R&D & Validation",
+        al_b1_d: "Intravenous (IV) efficacy, biodistribution studies, lead candidate selection and IP expansion.",
+        al_b2_t: "Regulatory & Manufacturing",
+        al_b2_d: "Consolidation of the 50nm manufacturing process (CMC), regulatory strategy and first CRO-run studies.",
+        al_b3_t: "Team (11 FTEs)",
+        al_b3_d: "Key hires across chemistry, radiobiology and pharmaceutical development (11 full-time equivalents).",
+        al_b4_t: "Business & Operations",
+        al_b4_d: "Industrial partnerships, intellectual property, legal, accounting and general expenses.",
         bd5_eye: "05 · Value Roadmap",
         bd5_title: "From i-Lab 2025 Grand Prix to First Human Trials (2030)",
         bd5_list: "<li><strong>Late 2027 (Q4):</strong> final selection of the lead drug candidate.</li><li><strong>Mid-2028 (Q3):</strong> validation of pharmaceutical-grade industrial manufacturing (CMC / GMP).</li><li><strong>Late 2028 &rarr; 2030:</strong> regulatory studies (CRO), Series A raise (mid-2029) and approval to start human trials (IND filing).</li>",
@@ -1440,7 +1534,7 @@
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
     const navLinks = document.querySelectorAll('.agenda-steps a');
-    const secIds = ['bd1', 'molecule', 'data', 'bd4', 'bd6', 'team'];
+    const secIds = ['bd1', 'molecule', 'data', 'bd4', 'allocation', 'team'];
     window.addEventListener('scroll', () => {
       let current = '';
       secIds.forEach(id => {
