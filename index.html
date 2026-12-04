@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aken Medical — Présentation Investisseurs</title>
+  <style>
+    :root {
+      --blue: #1E88E5;
+      --blue-dark: #0D47A1;
+      --blue-deep: #061E45;
+      --cyan: #00B0FF;
+      --ice: #F4F8FD;
+      --white: #FFFFFF;
+      --ink: #0F172A;
+      --slate: #475569;
+      --border: #E2E8F0;
+      --gold: #F59E0B;
+      --cream: #FAF6EE;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* HUD Médical & Barre de progression Cellule Tumorale */
+    .med-hud {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0.65rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: 900;
+      font-size: 1.45rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.03em;
+    }
+    .logo .a { color: var(--blue); }
+    .logo .sub { font-size: 0.72rem; letter-spacing: 0.22em; color: var(--blue); font-weight: 800; margin-left: 0.25rem; }
+
+    .nav-links { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--slate);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+    .nav-links a:hover { color: var(--blue); background: rgba(30, 136, 229, 0.08); }
+
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.5rem 1rem;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 4px 14px rgba(30, 136, 229, 0.3); }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
+    .btn-scan { background: var(--ice); color: var(--blue-dark); border: 1px solid #BFDBFE; }
+    .btn-scan.active { background: #0EA5E9; color: #fff; border-color: #0EA5E9; }
+
+    /* Piste vasculaire de progression */
+    .vessel-track {
+      background: linear-gradient(90deg, #E0F2FE 0%, #EFF6FF 70%, #FEE2E2 100%);
+      border-top: 1px solid #DBEAFE;
+      padding: 0.38rem 1.75rem;
+    }
+
+    .vessel-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .vessel-status {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue-dark);
+      min-width: 175px;
+    }
+
+    .bloodstream {
+      position: relative;
+      flex: 1;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 999px;
+      border: 1px solid #BFDBFE;
+      display: flex;
+      align-items: center;
+      padding: 0 6px;
+    }
+
+    .stream-fill {
+      height: 6px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      border-radius: 999px;
+      transition: width 0.12s ease-out;
+    }
+
+    .np-dot {
+      position: absolute;
+      left: 0%;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #38BDF8 30%, #F59E0B 85%);
+      border: 2px solid #fff;
+      box-shadow: 0 0 10px rgba(14, 165, 233, 0.8);
+      transform: translateX(-50%);
+      transition: left 0.12s ease-out, transform 0.3s ease;
+      z-index: 3;
+    }
+
+    .tumor-cell {
+      position: relative;
+      width: 30px;
+      height: 24px;
+      border-radius: 44% 56% 48% 52% / 55% 42% 58% 45%;
+      background: radial-gradient(circle at 35% 35%, #9333EA, #4C1D95);
+      border: 2px solid #C084FC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      font-weight: 900;
+      color: #fff;
+      transition: all 0.4s ease;
+      flex-shrink: 0;
+    }
+
+    .tumor-cell.destroyed {
+      background: radial-gradient(circle, #38BDF8, #0284C7);
+      border-color: #7DD3FC;
+      transform: scale(1.15);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.9);
+    }
+
+    /* Alternance Blanc / Bleu Aken */
+    section.band { padding: 4.2rem 1.75rem; position: relative; }
+    section.white { background: var(--white); color: var(--ink); }
+    section.blue {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 70%, #0284C7 100%);
+      color: var(--white);
+    }
+
+    .container { max-width: 1320px; margin: 0 auto; }
+
+    /* Grilles asymétriques 2/3 - 1/3 */
+    .grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 2.25rem; align-items: center; }
+    .grid-1-2 { display: grid; grid-template-columns: 1fr 2fr; gap: 2.25rem; align-items: center; }
+    @media (max-width: 960px) { .grid-2-1, .grid-1-2 { grid-template-columns: 1fr; } }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    .white .eyebrow { background: rgba(30, 136, 229, 0.1); color: var(--blue); }
+    .blue .eyebrow { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
+
+    h1 { font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 900; line-height: 1.12; margin-bottom: 0.9rem; letter-spacing: -0.025em; }
+    h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 800; line-height: 1.2; margin-bottom: 0.75rem; }
+
+    /* Cadre Planche BD complète (non découpée) */
+    .board-frame {
+      position: relative;
+      background: var(--cream);
+      padding: 0.75rem;
+      border-radius: 14px;
+      box-shadow: 0 22px 50px rgba(6, 30, 69, 0.42);
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      cursor: zoom-in;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+    .board-frame:hover { transform: translateY(-4px); }
+    .board-frame img { width: 100%; height: auto; display: block; border-radius: 8px; }
+
+    .zoom-pill {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: rgba(15, 23, 42, 0.84);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    /* Effet Scanner PET */
+    .scan-beam {
+      display: none;
+      position: absolute;
+      left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #38BDF8, #fff, #38BDF8, transparent);
+      box-shadow: 0 0 18px 4px rgba(56, 189, 248, 0.85);
+      animation: scanMove 2.8s linear infinite;
+      pointer-events: none;
+    }
+    body.scanner-on .scan-beam { display: block; }
+    @keyframes scanMove { 0% { top: 0%; } 100% { top: 100%; } }
+
+    /* Cartes Info Clé */
+    .card {
+      border-radius: 16px;
+      padding: 1.75rem;
+    }
+    .white .card { background: var(--ice); border: 1px solid #D0E3FA; }
+    .blue .card { background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.24); }
+
+    .kpi { font-size: 2.3rem; font-weight: 900; line-height: 1.05; margin-bottom: 0.25rem; }
+    .white .kpi { color: var(--blue); }
+    .blue .kpi { color: #7DD3FC; }
+
+    .list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.85rem; font-size: 0.92rem; }
+    .list li { display: flex; gap: 0.55rem; align-items: flex-start; }
+    .list li::before { content: "✦"; font-weight: 900; flex-shrink: 0; }
+    .white .list li::before { color: var(--blue); }
+    .blue .list li::before { color: #7DD3FC; }
+
+    .boxes-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+    @media (max-width: 680px) { .boxes-2 { grid-template-columns: 1fr; } }
+
+    .mini-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    }
+    .mini-box h4 { color: var(--blue-dark); font-size: 1rem; margin-bottom: 0.35rem; }
+
+    .vis-frame {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.1);
+      cursor: zoom-in;
+      background: #fff;
+    }
+    .vis-frame img { width: 100%; height: auto; display: block; }
+
+    /* Reveal au scroll */
+    .reveal { opacity: 0; transform: translateY(22px); transition: 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Lightbox & Modale Rencontrer Laila */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(6, 30, 69, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .modal.open { display: flex; }
+    .modal-img { max-height: 86vh; max-width: 94vw; border: 3px solid #fff; border-radius: 8px; }
+    .modal-card {
+      background: #fff;
+      color: var(--ink);
+      max-width: 480px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    }
+
+    footer { background: var(--blue-deep); color: rgba(255,255,255,0.75); text-align: center; padding: 1.75rem; font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+
+  <!-- EN-TÊTE MÉDICAL & TRAJET CELLULAIRE -->
+  <div class="med-hud">
+    <div class="nav-bar">
+      <a href="#top" class="logo"><span class="a">&alpha;</span>Ken<span class="sub">MEDICAL</span></a>
+      <nav class="nav-links">
+        <a href="#bd1">01·Genèse</a>
+        <a href="#marche">Marché</a>
+        <a href="#bd2">02·Plateforme</a>
+        <a href="#molecule">50nm</a>
+        <a href="#bd3">03·Preuve</a>
+        <a href="#data">Résultats</a>
+        <a href="#bd4">04·Brevets</a>
+        <a href="#bd5">05·Jalons</a>
+        <a href="#exit">Exits</a>
+        <a href="#bd6">06·Bridge</a>
+        <a href="#team">Équipe</a>
+      </nav>
+      <div style="display:flex;gap:0.5rem;">
+        <button class="btn btn-scan" id="scan-btn" onclick="toggleScanner()">Scanner PET</button>
+        <button class="btn btn-primary" onclick="openContact()">Rencontrer Laila</button>
+      </div>
+    </div>
+
+    <div class="vessel-track">
+      <div class="vessel-inner">
+        <span class="vessel-status" id="hud-status">Injection IV · 0 %</span>
+        <div class="bloodstream">
+          <div class="stream-fill" id="stream-fill"></div>
+          <div class="np-dot" id="np-dot" title="Nanoparticule Aken 50 nm"></div>
+        </div>
+        <div class="tumor-cell" id="tumor-cell" title="Cellule tumorale cible">TUMEUR</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 0 : HERO (BLANC) -->
+  <section id="top" class="band white">
+    <div class="container grid-2-1 reveal">
+      <div>
+        <span class="eyebrow">Investor Deck · Décembre 2026 · Grand Prix i-Lab 2025</span>
+        <h1>La nouvelle génération de <span style="color:var(--blue);">radioligands thérapeutiques</span></h1>
+        <p style="font-size:1.05rem;color:var(--slate);margin-bottom:1.35rem;max-width:56ch;">
+          Une plateforme théranostique brevetée de <strong>50 nm</strong> délivrant une dose létale d'isotopes alpha au cœur des tumeurs solides réfractaires (ovaire, pancréas).
+        </p>
+        <a href="#bd1" class="btn btn-primary" style="padding:0.7rem 1.3rem;">Commencer l'histoire &darr;</a>
+      </div>
+      <div class="card">
+        <div class="boxes-2">
+          <div><div class="kpi">$39B</div><div style="font-size:0.8rem;color:var(--slate);font-weight:600;">Marché théranostique (2032)</div></div>
+          <div><div class="kpi">83 %</div><div style="font-size:0.8rem;color:var(--slate);font-weight:600;">Survie S10 vs 33 % anticorps</div></div>
+          <div><div class="kpi">500 k€</div><div style="font-size:0.8rem;color:var(--slate);font-weight:600;">Tour relais BSA AIR (-20 %)</div></div>
+          <div><div class="kpi">10 M€</div><div style="font-size:0.8rem;color:var(--slate);font-weight:600;">Tour Seed · Runway 24 mois</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BD 1 (BLEU AKEN) -->
+  <section id="bd1" class="band blue">
+    <div class="container grid-2-1 reveal">
+      <div class="board-frame" onclick="zoomImg('bd1.jpeg')">
+        <div class="scan-beam"></div>
+        <img src="bd1.jpeg" alt="Planche 1 - Genèse Aken Medical" />
+        <span class="zoom-pill">Agrandir</span>
+      </div>
+      <div class="card">
+        <span class="eyebrow">01 · La Genèse</span>
+        <h2>8 juillet 2022 : L'étincelle</h2>
+        <div class="kpi">80 %</div>
+        <div style="font-weight:700;margin-bottom:0.8rem;">des cancers de l'ovaire et du pancréas sont diagnostiqués au stade métastatique.</div>
+        <ul class="list">
+          <li><strong>Limites actuelles :</strong> chimio toxique et radiothérapie externe impuissante sur les métastases.</li>
+          <li><strong>Solution Aken :</strong> encapsuler des émetteurs alpha dans une nanoparticule ultra-ciblée.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 1 : MARCHÉ (BLANC) -->
+  <section id="marche" class="band white">
+    <div class="container grid-1-2 reveal">
+      <div class="card">
+        <span class="eyebrow">Opportunité Marché</span>
+        <h2>Zéro radioligand approuvé sur pancréas &amp; ovaire</h2>
+        <div class="kpi">€506M/an</div>
+        <div style="font-size:0.88rem;color:var(--slate);font-weight:600;">Potentiel de revenus à seulement 2 % de part de marché (EU + US).</div>
+      </div>
+      <div class="boxes-2">
+        <div class="mini-box">
+          <h4>Cancer du Pancréas (PDAC)</h4>
+          <p style="font-size:0.86rem;color:var(--slate);margin-bottom:0.5rem;">Survie à 5 ans de <strong>13 %</strong>. ~136 000 patients/an inopérables.</p>
+          <strong style="color:var(--blue);">$3.69B &rarr; $12.05B (2035) · €326M/an</strong>
+        </div>
+        <div class="mini-box">
+          <h4>Cancer de l'Ovaire</h4>
+          <p style="font-size:0.86rem;color:var(--slate);margin-bottom:0.5rem;">~75 000 patientes/an au stade métastatique avec rechutes fréquentes.</p>
+          <strong style="color:var(--blue);">$4.65B &rarr; $7.82B (2034) · €180M/an</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BD 2 (BLEU AKEN) -->
+  <section id="bd2" class="band blue">
+    <div class="container grid-2-1 reveal">
+      <div class="board-frame" onclick="zoomImg('bd2.jpeg')">
+        <div class="scan-beam"></div>
+        <img src="bd2.jpeg" alt="Planche 2 - La nanoparticule 50 nm" />
+        <span class="zoom-pill">Agrandir</span>
+      </div>
+      <div class="card">
+        <span class="eyebrow">02 · Technologie</span>
+        <h2>50 nanomètres : 1 000x plus fine qu'un cheveu</h2>
+        <div class="kpi">~10x</div>
+        <div style="font-weight:700;margin-bottom:0.8rem;">plus de charge radioactive et de ligands de ciblage par particule.</div>
+        <ul class="list">
+          <li><strong>Cœur / Coquille :</strong> piège les isotopes fils toxiques à l'intérieur.</li>
+          <li><strong>Théranostique :</strong> soigner (<sup>225</sup>Ac) et visualiser en temps réel (<sup>89</sup>Zr).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 : VRAIE PHOTO MOLÉCULE (.png) (BLANC) -->
+  <section id="molecule" class="band white">
+    <div class="container grid-1-2 reveal">
+      <div class="card">
+        <span class="eyebrow">Architecture Brevetée</span>
+        <h2>La Nanoparticule Cœur / Coquille 50 nm</h2>
+        <ul class="list">
+          <li><strong>Charge haute densité :</strong> ~10x plus d'atomes radioactifs qu'un anticorps.</li>
+          <li><strong>Rétention complète :</strong> bloque la relocalisation rénale des descendants alpha.</li>
+          <li><strong>Avidité multipoint :</strong> 10x plus de molécules de ciblage en surface.</li>
+        </ul>
+      </div>
+      <div class="vis-frame" onclick="zoomImg('molecule.png')">
+        <div class="scan-beam"></div>
+        <img src="molecule.png" alt="Nanoparticule 50 nm Aken Medical" />
+        <span class="zoom-pill">Zoom 3D</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BD 3 (BLEU AKEN) -->
+  <section id="bd3" class="band blue">
+    <div class="container grid-2-1 reveal">
+      <div class="board-frame" onclick="zoomImg('bd3.jpeg')">
+        <div class="scan-beam"></div>
+        <img src="bd3.jpeg" alt="Planche 3 - Résultats précliniques" />
+        <span class="zoom-pill">Agrandir</span>
+      </div>
+      <div class="card">
+        <span class="eyebrow">03 · Preuve Préclinique</span>
+        <h2>83 % de survie à la semaine 10</h2>
+        <div class="kpi">2x</div>
+        <div style="font-weight:700;margin-bottom:0.8rem;">la dose tolérée vs anticorps radiomarqué, sans leucopénie sévère.</div>
+        <ul class="list">
+          <li><strong>Survie SK-OV-3 :</strong> 83 % (Aken 37 kBq) vs 33 % (anticorps 18,5 kBq) vs 0 % (contrôle).</li>
+          <li><strong>Accumulation IV :</strong> ~9x supérieure à 24h, détectable jusqu'à 10 jours.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 : GRAPHIQUES EXPÉRIMENTAUX (.png) (BLANC) -->
+  <section id="data" class="band white">
+    <div class="container grid-1-2 reveal">
+      <div class="card">
+        <span class="eyebrow">Science Dé-risquée</span>
+        <h2>Données in vivo (Modèle Ovarien SK-OV-3)</h2>
+        <div class="kpi">p &lt; 0,05</div>
+        <div style="font-size:0.86rem;color:var(--slate);margin-bottom:0.8rem;">Contrôle durable de la masse tumorale jusqu'à la semaine 10.</div>
+        <ul class="list">
+          <li><strong>IP <sup>225</sup>Ac :</strong> 83 % de survie à S10 (n = 6–10 souris/groupe).</li>
+          <li><strong>IV <sup>89</sup>Zr :</strong> ~9x plus de captation tumorale (%IA/g) à 24h.</li>
+        </ul>
+      </div>
+      <div class="vis-frame" onclick="zoomImg('graphiques.png')">
+        <div class="scan-beam"></div>
+        <img src="graphiques.png" alt="Graphiques précliniques SK-OV-3" />
+        <span class="zoom-pill">Agrandir les courbes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BD 4 (BLEU AKEN) -->
+  <section id="bd4" class="band blue">
+    <div class="container grid-2-1 reveal">
+      <div class="board-frame" onclick="zoomImg('bd4.jpeg')">
+        <div class="scan-beam"></div>
+        <img src="bd4.jpeg" alt="Planche 4 - Une plateforme universelle" />
+        <span class="zoom-pill">Agrandir</span>
+      </div>
+      <div class="card">
+        <span class="eyebrow">04 · Scalabilité &amp; PI</span>
+        <h2>Une plateforme Plug-and-Play brevetée</h2>
+        <div class="kpi">2 Brevets</div>
+        <div style="font-weight:700;margin-bottom:0.8rem;">délivrés (France 2023) + extension internationale PCT (US, EU, CN, CA, AU).</div>
+        <ul class="list">
+          <li><strong>Isotopes &amp; cibles modulables :</strong> pancréas, ovaire, poumon via un procédé unique.</li>
+          <li><strong>Licence mondiale exclusive :</strong> accordée par l'Université de Montpellier en oncologie.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- BD 5 (BLANC) -->
+  <section id="bd5" class="band white">
+    <div class="container grid-2-1 reveal">
+      <div class="board-frame" style="border-color:var(--border);" onclick="zoomImg('bd5.jpeg')">
+        <div class="scan-beam"></div>
+        <img src="bd5.jpeg" alt="Planche 5 - Équipe et jalons 2030" />
+        <span class="zoom-pill">Agrandir</span>
+      </div>
+      <div class="card">
+        <span class="eyebrow">05 · Feuille de Route</span>
+        <h2>Du Grand Prix i-Lab 2025 au dépôt IND 2030</h2>
+        <ul class="list">
+          <li><strong>T4 2027 :</strong> verrouillage du candidat médicament principal.</li>
+          <li><strong>T3 2028 :</strong> procédé industriel CMC compatible GMP consolidé.</li>
+          <li><strong>T4 2028 &rarr; 2030 :</strong> données réglementaires CRO, Série A (mi-2029) et dépôt IND.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 : STRATÉGIE DE SORTIE M&A (BLEU AKEN) -->
+  <section id="exit" class="band blue">
+    <div class="container grid-1-2 reveal">
+      <div class="card">
+        <span class="eyebrow">Stratégie de Sortie</span>
+        <h2>$25B+ déployés par Big Pharma</h2>
+        <div class="kpi">$1.1B – $2.4B</div>
+        <div style="font-size:0.9rem;opacity:0.92;">Valorisation des rachats comparables avant les essais de Phase 3.</div>
+      </div>
+      <div class="boxes-2">
+        <div class="card">
+          <div style="font-size:0.75rem;font-weight:800;color:#7DD3FC;">FENÊTRE 1 · IND-READY (2029–2030)</div>
+          <h3 style="margin:0.35rem 0;">$1.0B upfront (jusqu'à $1.75B)</h3>
+          <p style="font-size:0.86rem;opacity:0.9;">Comparable : <strong>Novartis &rarr; Mariana Oncology</strong> (2024, plateforme Ac-225).</p>
+        </div>
+        <div class="card">
+          <div style="font-size:0.75rem;font-weight:800;color:#7DD3FC;">FENÊTRE 2 · DONNÉES PHASE 1 (~2031)</div>
+          <h3 style="margin:0.35rem 0;">~$2.0B upfront ($2.4B total)</h3>
+          <p style="font-size:0.86rem;opacity:0.9;">Comparable : <strong>AstraZeneca &rarr; Fusion Pharma</strong> (2024).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BD 6 (BLANC) -->
+  <section id="bd6" class="band white">
+    <div class="container grid-2-1 reveal">
+      <div class="board-frame" style="border-color:var(--border);" onclick="zoomImg('bd6.png')">
+        <div class="scan-beam"></div>
+        <img src="bd6.png" alt="Planche 6 - Tour relais BSA AIR" />
+        <span class="zoom-pill">Agrandir</span>
+      </div>
+      <div class="card">
+        <span class="eyebrow">06 · Tour Relais BSA AIR</span>
+        <h2>500 k€ extensibles à 1 M€</h2>
+        <div class="kpi">-20 %</div>
+        <div style="font-weight:700;margin-bottom:0.8rem;">de décote garantie sur le prix du tour Seed de 10 M€.</div>
+        <ul class="list">
+          <li><strong>500 k€ (Base) :</strong> études d'efficacité IP/IV, toxicologie 6 mois et runway jusqu'à la due diligence.</li>
+          <li><strong>1 M€ (Accéléré) :</strong> recrutement de 3 chercheurs R&amp;D et parallélisation des études.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE FINALE : FOUNDING TEAM (.png) + PARTENAIRES (.png) + RENCONTRER LAILA (BLEU AKEN) -->
+  <section id="team" class="band blue">
+    <div class="container reveal">
+      <div class="grid-1-2" style="margin-bottom:2.5rem;">
+        <div class="card">
+          <span class="eyebrow">Founding Team &amp; Contact</span>
+          <h2>Une équipe pluridisciplinaire d'excellence</h2>
+          <p style="font-size:0.9rem;opacity:0.92;margin-bottom:1.1rem;">
+            <strong>Laila Quere, PhD</strong> (CEO) · <strong>Prof. Tijani Gharbi, PhD</strong> (CSO) · <strong>Jean-Pierre Pouget, PhD</strong> (INSERM) · <strong>Mikhael Bechelany, PhD</strong> (CNRS) · <strong>Prof. David Azria, MD-PhD</strong> (ICM) · <strong>Prof. Désirée Deandreis, MD-PhD</strong> (Gustave Roussy).
+          </p>
+          <button class="btn" style="background:#fff;color:var(--blue-dark);padding:0.75rem 1.35rem;font-size:0.92rem;" onclick="openContact()">
+            Rencontrer Laila &rarr;
+          </button>
+        </div>
+
+        <div class="vis-frame" style="border:3px solid rgba(255,255,255,0.35);" onclick="zoomImg('team.png')">
+          <img src="team.png" alt="Founding Team Aken Medical" />
+          <span class="zoom-pill">Founding Team</span>
+        </div>
+      </div>
+
+      <!-- PARTENAIRES EN BAS -->
+      <div style="background:#fff;border-radius:14px;padding:1.25rem 1.5rem;box-shadow:0 14px 35px rgba(6,30,69,0.35);">
+        <img src="partners.png" alt="Partenaires institutionnels et industriels Aken Medical" style="width:100%;height:auto;display:block;" />
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Aken Medical</strong> — Next-Generation Therapeutic Radioligands · Montpellier &amp; Paris · laila.quere@akenmedical.com
+  </footer>
+
+  <!-- MODALE ZOOM IMAGE -->
+  <div class="modal" id="img-modal" onclick="this.classList.remove('open')">
+    <img class="modal-img" id="modal-img" src="" alt="Vue agrandie" />
+  </div>
+
+  <!-- MODALE RENCONTRER LAILA -->
+  <div class="modal" id="contact-modal" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-card">
+      <span class="eyebrow" style="background:rgba(30,136,229,0.1);color:var(--blue);">Contact Investisseurs</span>
+      <h3 style="font-size:1.4rem;margin-bottom:0.35rem;">Laila Quere, PhD</h3>
+      <p style="color:var(--slate);font-size:0.9rem;margin-bottom:1.25rem;">CEO &amp; Co-Fondatrice — Tour relais BSA AIR (500 k€ – 1 M€)</p>
+      <div style="display:flex;flex-direction:column;gap:0.65rem;">
+        <a href="mailto:laila.quere@akenmedical.com?subject=Rencontre%20Investisseur%20-%20Aken%20Medical" class="btn btn-primary" style="justify-content:center;padding:0.75rem;">
+          Envoyer un email : laila.quere@akenmedical.com
+        </a>
+        <a href="https://www.akenmedical.com" target="_blank" rel="noopener" class="btn btn-scan" style="justify-content:center;padding:0.7rem;">
+          Visiter www.akenmedical.com
+        </a>
+        <button class="btn" style="background:#F1F5F9;color:var(--slate);justify-content:center;margin-top:0.35rem;" onclick="document.getElementById('contact-modal').classList.remove('open')">
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Barre de progression calibrée pour atteindre 100% au milieu de la dernière slide (#team)
+    function updateMedProgress() {
+      const teamEl = document.getElementById('team');
+      const targetScroll = teamEl.offsetTop + (teamEl.offsetHeight * 0.45) - (window.innerHeight * 0.5);
+      const raw = targetScroll > 0 ? (window.scrollY / targetScroll) * 100 : 100;
+      const pct = Math.min(100, Math.max(0, Math.round(raw)));
+
+      document.getElementById('stream-fill').style.width = pct + '%';
+      document.getElementById('np-dot').style.left = pct + '%';
+
+      const status = document.getElementById('hud-status');
+      const tumor = document.getElementById('tumor-cell');
+      if (pct >= 100) {
+        status.textContent = 'CIBLE ATTEINTE · 100 %';
+        status.style.color = '#0284C7';
+        tumor.classList.add('destroyed');
+        tumor.textContent = '225Ac';
+      } else {
+        status.textContent = `Ciblage tumoral · ${pct} %`;
+        status.style.color = '#0D47A1';
+        tumor.classList.remove('destroyed');
+        tumor.textContent = 'TUMEUR';
+      }
+    }
+
+    window.addEventListener('scroll', updateMedProgress, { passive: true });
+    window.addEventListener('resize', updateMedProgress);
+    updateMedProgress();
+
+    // 2. Animations au défilement
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // 3. Scanner PET & Modales
+    function toggleScanner() {
+      document.body.classList.toggle('scanner-on');
+      document.getElementById('scan-btn').classList.toggle('active');
+    }
+
+    function zoomImg(src) {
+      document.getElementById('modal-img').src = src;
+      document.getElementById('img-modal').classList.add('open');
+    }
+
+    function openContact() {
+      document.getElementById('contact-modal').classList.add('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('img-modal').classList.remove('open');
+        document.getElementById('contact-modal').classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
