@@ -204,7 +204,7 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--blue-dark);
-      min-width: 185px;
+      min-width: 195px;
       white-space: nowrap;
     }
 
@@ -425,6 +425,20 @@
 
     .boxes-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 
+    .today-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--blue-dark);
+      background: #E0F2FE;
+      border: 1px solid #BAE6FD;
+      padding: 0.22rem 0.72rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
     .mini-box {
       background: var(--white);
       border: 1px solid var(--border);
@@ -536,18 +550,46 @@
     .modal-card {
       background: #fff;
       color: var(--ink);
-      max-width: 460px;
+      max-width: 440px;
       width: 100%;
       border-radius: 16px;
-      padding: 1.75rem;
+      padding: 1.85rem;
       box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    }
+
+    .laila-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .laila-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--blue);
+      box-shadow: 0 6px 16px rgba(30, 136, 229, 0.25);
+      flex-shrink: 0;
     }
 
     .mobile-float-cta {
       display: none;
     }
 
-    footer { background: var(--blue-deep); color: rgba(255,255,255,0.78); text-align: center; padding: 1.8rem 1rem 4.5rem; font-size: 0.82rem; }
+    footer {
+      background: var(--blue-deep);
+      color: rgba(255,255,255,0.82);
+      text-align: center;
+      padding: 1.8rem 1rem 4.5rem;
+      font-size: 0.82rem;
+    }
+    .ai-credit {
+      margin-top: 0.45rem;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.52);
+    }
 
     /* ================= RESPONSIVE TABLETTE & MOBILE ================= */
     @media (max-width: 960px) {
@@ -632,7 +674,7 @@
 
     <div class="vessel-track">
       <div class="vessel-inner">
-        <span class="vessel-status" id="hud-status">Trajet 50nm · 0 %</span>
+        <span class="vessel-status" id="hud-status">Traitement Aken · 0 %</span>
         <div class="bloodstream">
           <div class="stream-fill" id="stream-fill"></div>
           <div class="np-molecule" id="np-dot" title="Nanoparticule Aken 50nm">
@@ -731,16 +773,19 @@
         <div class="kpi">506 M€/an <span style="font-size:1.05rem;font-weight:700;color:var(--slate);">(≈ 550 M$/an)</span></div>
         <div style="font-size:0.88rem;color:var(--slate);font-weight:600;" data-i18n="mkt_sub">Potentiel de chiffre d'affaires annuel avec seulement 2 % de part de marché (Europe + États-Unis).</div>
       </div>
-      <div class="boxes-2">
-        <div class="mini-box">
-          <h4 data-i18n="mkt_p_title">Cancer du Pancréas</h4>
-          <p style="font-size:0.86rem;color:var(--slate);margin-bottom:0.5rem;" data-i18n="mkt_p_desc">Taux de survie à 5 ans de seulement <strong>13 %</strong>. ~136 000 patients/an non opérables.</p>
-          <strong style="color:var(--blue);">$3.69B &rarr; $12.05B (2035) · 326 M€/an (≈ 355 M$/an)</strong>
-        </div>
-        <div class="mini-box">
-          <h4 data-i18n="mkt_o_title">Cancer de l'Ovaire</h4>
-          <p style="font-size:0.86rem;color:var(--slate);margin-bottom:0.5rem;" data-i18n="mkt_o_desc">~75 000 patientes/an diagnostiquées au stade avancé avec rechutes fréquentes.</p>
-          <strong style="color:var(--blue);">$4.65B &rarr; $7.82B (2034) · 180 M€/an (≈ 195 M$/an)</strong>
+      <div>
+        <div class="today-tag" data-i18n="today_label">Aujourd'hui</div>
+        <div class="boxes-2">
+          <div class="mini-box">
+            <h4 data-i18n="mkt_p_title">Cancer du Pancréas</h4>
+            <p style="font-size:0.86rem;color:var(--slate);margin-bottom:0.5rem;" data-i18n="mkt_p_desc">Taux de survie à 5 ans de seulement <strong>13 %</strong>. ~136 000 patients/an non opérables.</p>
+            <strong style="color:var(--blue);">$3.69B &rarr; $12.05B (2035) · 326 M€/an (≈ 355 M$/an)</strong>
+          </div>
+          <div class="mini-box">
+            <h4 data-i18n="mkt_o_title">Cancer de l'Ovaire</h4>
+            <p style="font-size:0.86rem;color:var(--slate);margin-bottom:0.5rem;" data-i18n="mkt_o_desc">~75 000 patientes/an diagnostiquées au stade avancé avec rechutes fréquentes.</p>
+            <strong style="color:var(--blue);">$4.65B &rarr; $7.82B (2034) · 180 M€/an (≈ 195 M$/an)</strong>
+          </div>
         </div>
       </div>
     </div>
@@ -1087,7 +1132,8 @@
   </div>
 
   <footer>
-    <strong>Aken Medical</strong> — <span data-i18n="footer_sub">Radiothérapie Interne Ciblée de Nouvelle Génération</span> · Montpellier &amp; Paris · laila.quere@akenmedical.com
+    <div><strong>Aken Medical</strong> — <span data-i18n="footer_sub">Radiothérapie Interne Ciblée de Nouvelle Génération</span> · Montpellier &amp; Paris · laila.quere@akenmedical.com</div>
+    <div class="ai-credit" data-i18n="ai_credit">BD réalisée par IA</div>
   </footer>
 
   <!-- MODALE ZOOM IMAGE (AVEC PINCH-TO-ZOOM TACTILE) -->
@@ -1103,12 +1149,17 @@
     </div>
   </div>
 
-  <!-- MODALE RENCONTRER LAILA -->
+  <!-- MODALE RENCONTRER LAILA (AVEC PHOTO PORTRAIT) -->
   <div class="modal" id="contact-modal" onclick="if(event.target===this) this.classList.remove('open')">
     <div class="modal-card">
       <span class="eyebrow" style="background:rgba(30,136,229,0.1);color:var(--blue);" data-i18n="mod_eye">Échanger avec Aken Medical</span>
-      <h3 style="font-size:1.45rem;margin-bottom:0.35rem;">Laila Quere, PhD</h3>
-      <p style="color:var(--slate);font-size:0.9rem;margin-bottom:1.25rem;" data-i18n="mod_sub">CEO &amp; Co-Fondatrice — Tour relais (accord d'investissement rapide BSA AIR, 500 k€ – 1 M€)</p>
+      <div class="laila-header">
+        <img src="laila.jepg" alt="Laila Quere, PhD" class="laila-avatar" />
+        <div>
+          <h3 style="font-size:1.4rem;margin-bottom:0.2rem;">Laila Quere, PhD</h3>
+          <p style="color:var(--slate);font-size:0.92rem;font-weight:600;" data-i18n="mod_sub">CEO &amp; Co-Fondatrice</p>
+        </div>
+      </div>
       <div style="display:flex;flex-direction:column;gap:0.65rem;">
         <a href="mailto:laila.quere@akenmedical.com?subject=Rencontre%20-%20Aken%20Medical" class="btn btn-primary" style="padding:0.85rem;" data-i18n="mod_mail">
           Email : laila.quere@akenmedical.com
@@ -1156,6 +1207,7 @@
         mkt_eye: "Opportunité Marché",
         mkt_title: "Aucun traitement ciblé équivalent approuvé aujourd'hui",
         mkt_sub: "Potentiel de chiffre d'affaires annuel avec seulement 2 % de part de marché (Europe + États-Unis).",
+        today_label: "Aujourd'hui",
         mkt_p_title: "Cancer du Pancréas",
         mkt_p_desc: "Taux de survie à 5 ans de seulement <strong>13 %</strong>. ~136 000 patients/an non opérables.",
         mkt_o_title: "Cancer de l'Ovaire",
@@ -1222,8 +1274,9 @@
         ex_p9_d: "Chercheuse en chimie & fabrication des nanoparticules",
         ex_p10_d: "Chercheuse en radiobiologie & tests précliniques",
         footer_sub: "Radiothérapie Interne Ciblée de Nouvelle Génération",
+        ai_credit: "BD réalisée par IA",
         mod_eye: "Échanger avec Aken Medical",
-        mod_sub: "CEO & Co-Fondatrice — Tour relais (accord d'investissement rapide BSA AIR, 500 k€ – 1 M€)",
+        mod_sub: "CEO & Co-Fondatrice",
         mod_mail: "Email : laila.quere@akenmedical.com",
         mod_web: "Visiter www.akenmedical.com",
         mod_close: "Fermer"
@@ -1257,6 +1310,7 @@
         mkt_eye: "Market Opportunity",
         mkt_title: "Zero approved targeted radioligand therapies today",
         mkt_sub: "Annual revenue potential at just 2% market share (Europe + US).",
+        today_label: "Today",
         mkt_p_title: "Pancreatic Cancer",
         mkt_p_desc: "5-year survival rate is only <strong>13%</strong>. ~136,000 inoperable patients/year.",
         mkt_o_title: "Ovarian Cancer",
@@ -1323,8 +1377,9 @@
         ex_p9_d: "Research scientist in chemistry & nanoparticle manufacturing",
         ex_p10_d: "Research scientist in radiobiology & preclinical testing",
         footer_sub: "Next-Generation Targeted Internal Radiotherapy",
+        ai_credit: "Comic illustrations generated with AI",
         mod_eye: "Connect with Aken Medical",
-        mod_sub: "CEO & Co-Founder — Bridge Round (BSA AIR / French SAFE, €500k – €1M)",
+        mod_sub: "CEO & Co-Founder",
         mod_mail: "Email: laila.quere@akenmedical.com",
         mod_web: "Visit www.akenmedical.com",
         mod_close: "Close"
@@ -1366,7 +1421,7 @@
         tumor.classList.add('cured');
         tumor.textContent = currentLang === 'fr' ? 'Tumeur guérie' : 'Tumor cured';
       } else {
-        status.textContent = isMobile ? `50nm · ${pct}%` : (currentLang === 'fr' ? `Trajet 50nm · ${pct} %` : `50nm path · ${pct}%`);
+        status.textContent = isMobile ? `Aken · ${pct}%` : (currentLang === 'fr' ? `Traitement Aken · ${pct} %` : `Aken Treatment · ${pct}%`);
         status.style.color = '#0D47A1';
         tumor.classList.remove('cured');
         tumor.textContent = currentLang === 'fr' ? 'Tumeur' : 'Tumor';
