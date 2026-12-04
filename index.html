@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aken Medical — Présentation Investisseurs</title>
+  <title>Aken Medical — Radioligands Thérapeutiques de Nouvelle Génération</title>
   <style>
     :root {
       --blue: #1E88E5;
@@ -29,20 +29,21 @@
       overflow-x: hidden;
     }
 
-    /* HUD Médical & Barre de progression Cellule Tumorale */
+    /* EN-TÊTE FIXE : LOGO + AGENDA 6 ÉTAPES + BARRE DE PROGRESSION MOLÉCULAIRE */
     .med-hud {
       position: sticky;
       top: 0;
       z-index: 900;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
     }
 
     .nav-bar {
       max-width: 1320px;
       margin: 0 auto;
-      padding: 0.65rem 1.75rem;
+      padding: 0.7rem 1.75rem 0.55rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -52,49 +53,96 @@
 
     .logo {
       font-weight: 900;
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       color: var(--ink);
       text-decoration: none;
       letter-spacing: -0.03em;
+      display: flex;
+      align-items: baseline;
     }
     .logo .a { color: var(--blue); }
-    .logo .sub { font-size: 0.72rem; letter-spacing: 0.22em; color: var(--blue); font-weight: 800; margin-left: 0.25rem; }
+    .logo .sub { font-size: 0.74rem; letter-spacing: 0.22em; color: var(--blue); font-weight: 800; margin-left: 0.3rem; }
 
-    .nav-links { display: flex; gap: 0.9rem; flex-wrap: wrap; }
-    .nav-links a {
+    /* Agenda réduit à 6 étapes au-dessus de la barre de progression */
+    .agenda-steps {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .agenda-steps a {
       text-decoration: none;
       color: var(--slate);
       font-size: 0.8rem;
       font-weight: 700;
-      padding: 0.25rem 0.5rem;
-      border-radius: 6px;
-      transition: 0.2s;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      background: var(--ice);
+      border: 1px solid #DBEAFE;
+      transition: all 0.25s ease;
     }
-    .nav-links a:hover { color: var(--blue); background: rgba(30, 136, 229, 0.08); }
 
+    .agenda-steps a:hover, .agenda-steps a.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+      box-shadow: 0 3px 10px rgba(30, 136, 229, 0.28);
+    }
+
+    /* Bouton Rencontrer Laila agrandi et mis en valeur */
     .btn {
       cursor: pointer;
       border: none;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 0.5rem 1rem;
-      transition: all 0.2s ease;
+      border-radius: 10px;
+      font-weight: 800;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      justify-content: center;
+      gap: 0.5rem;
       text-decoration: none;
     }
-    .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 4px 14px rgba(30, 136, 229, 0.3); }
-    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
-    .btn-scan { background: var(--ice); color: var(--blue-dark); border: 1px solid #BFDBFE; }
-    .btn-scan.active { background: #0EA5E9; color: #fff; border-color: #0EA5E9; }
 
-    /* Piste vasculaire de progression */
+    .btn-laila-nav {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+      color: #fff;
+      font-size: 0.96rem;
+      padding: 0.7rem 1.45rem;
+      box-shadow: 0 6px 18px rgba(30, 136, 229, 0.35);
+    }
+    .btn-laila-nav:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 24px rgba(13, 71, 161, 0.42);
+    }
+
+    .btn-laila-xl {
+      background: #fff;
+      color: var(--blue-dark);
+      font-size: 1.12rem;
+      padding: 1rem 2.1rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(6, 30, 69, 0.35);
+    }
+    .btn-laila-xl:hover {
+      transform: translateY(-3px) scale(1.03);
+      background: #F0F9FF;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.92rem;
+      padding: 0.72rem 1.35rem;
+      box-shadow: 0 4px 14px rgba(30, 136, 229, 0.3);
+    }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+    /* BARRE DE PROGRESSION MOLÉCULAIRE (NANOPARTICULE 50nm -> TUMEUR GUÉRIE) */
     .vessel-track {
-      background: linear-gradient(90deg, #E0F2FE 0%, #EFF6FF 70%, #FEE2E2 100%);
+      background: linear-gradient(90deg, #E0F2FE 0%, #F0F9FF 65%, #FCE7F3 100%);
       border-top: 1px solid #DBEAFE;
-      padding: 0.38rem 1.75rem;
+      padding: 0.48rem 1.75rem;
     }
 
     .vessel-inner {
@@ -102,161 +150,188 @@
       margin: 0 auto;
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 1.1rem;
     }
 
     .vessel-status {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--blue-dark);
-      min-width: 175px;
+      min-width: 185px;
     }
 
     .bloodstream {
       position: relative;
       flex: 1;
-      height: 22px;
-      background: rgba(255, 255, 255, 0.75);
+      height: 28px;
+      background: rgba(255, 255, 255, 0.85);
       border-radius: 999px;
-      border: 1px solid #BFDBFE;
+      border: 1.5px solid #BFDBFE;
       display: flex;
       align-items: center;
-      padding: 0 6px;
+      padding: 0 14px;
     }
 
     .stream-fill {
-      height: 6px;
+      height: 7px;
       width: 0%;
-      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      background: linear-gradient(90deg, #38BDF8, #1E88E5, #F59E0B);
       border-radius: 999px;
-      transition: width 0.12s ease-out;
+      transition: width 0.14s ease-out;
     }
 
-    .np-dot {
+    /* Nanoparticule Cœur/Coquille 50nm animée avec ligands */
+    .np-molecule {
       position: absolute;
       left: 0%;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #38BDF8 30%, #F59E0B 85%);
-      border: 2px solid #fff;
-      box-shadow: 0 0 10px rgba(14, 165, 233, 0.8);
+      width: 32px;
+      height: 32px;
       transform: translateX(-50%);
-      transition: left 0.12s ease-out, transform 0.3s ease;
-      z-index: 3;
-    }
-
-    .tumor-cell {
-      position: relative;
-      width: 30px;
-      height: 24px;
-      border-radius: 44% 56% 48% 52% / 55% 42% 58% 45%;
-      background: radial-gradient(circle at 35% 35%, #9333EA, #4C1D95);
-      border: 2px solid #C084FC;
+      transition: left 0.14s ease-out;
+      z-index: 4;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.6rem;
+      filter: drop-shadow(0 2px 6px rgba(13, 71, 161, 0.45));
+    }
+
+    .np-molecule svg {
+      width: 100%;
+      height: 100%;
+      animation: spinSlow 14s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Cellule tumorale bien lisible -> Tumeur guérie */
+    .tumor-badge {
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #7E22CE, #4C1D95);
+      border: 2px solid #D8B4FE;
+      color: #FFFFFF;
+      font-size: 0.74rem;
       font-weight: 900;
-      color: #fff;
-      transition: all 0.4s ease;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(126, 34, 206, 0.35);
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       flex-shrink: 0;
     }
 
-    .tumor-cell.destroyed {
-      background: radial-gradient(circle, #38BDF8, #0284C7);
-      border-color: #7DD3FC;
-      transform: scale(1.15);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.9);
+    .tumor-badge.cured {
+      background: linear-gradient(135deg, #10B981, #059669);
+      border-color: #A7F3D0;
+      color: #FFFFFF;
+      transform: scale(1.08);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.75);
     }
 
     /* Alternance Blanc / Bleu Aken */
-    section.band { padding: 4.2rem 1.75rem; position: relative; }
+    section.band { padding: 4.5rem 1.75rem; position: relative; overflow: hidden; }
     section.white { background: var(--white); color: var(--ink); }
     section.blue {
       background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 70%, #0284C7 100%);
       color: var(--white);
     }
 
-    .container { max-width: 1320px; margin: 0 auto; }
+    .container { max-width: 1320px; margin: 0 auto; position: relative; z-index: 2; }
 
     /* Grilles asymétriques 2/3 - 1/3 */
-    .grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 2.25rem; align-items: center; }
-    .grid-1-2 { display: grid; grid-template-columns: 1fr 2fr; gap: 2.25rem; align-items: center; }
+    .grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 2.35rem; align-items: center; }
+    .grid-1-2 { display: grid; grid-template-columns: 1fr 2fr; gap: 2.35rem; align-items: center; }
     @media (max-width: 960px) { .grid-2-1, .grid-1-2 { grid-template-columns: 1fr; } }
 
     .eyebrow {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      padding: 0.25rem 0.7rem;
+      padding: 0.28rem 0.75rem;
       border-radius: 999px;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.8rem;
     }
     .white .eyebrow { background: rgba(30, 136, 229, 0.1); color: var(--blue); }
     .blue .eyebrow { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
 
-    h1 { font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 900; line-height: 1.12; margin-bottom: 0.9rem; letter-spacing: -0.025em; }
+    h1 { font-size: clamp(2.1rem, 3.8vw, 3.1rem); font-weight: 900; line-height: 1.12; margin-bottom: 1rem; letter-spacing: -0.025em; }
     h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 800; line-height: 1.2; margin-bottom: 0.75rem; }
 
-    /* Cadre Planche BD complète (non découpée) */
+    /* Cadre Planche BD complète */
     .board-frame {
       position: relative;
       background: var(--cream);
       padding: 0.75rem;
       border-radius: 14px;
       box-shadow: 0 22px 50px rgba(6, 30, 69, 0.42);
-      border: 2px solid rgba(255, 255, 255, 0.28);
+      border: 2px solid rgba(255, 255, 255, 0.3);
       cursor: zoom-in;
       overflow: hidden;
-      transition: transform 0.3s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     }
-    .board-frame:hover { transform: translateY(-4px); }
+    .board-frame:hover {
+      transform: translateY(-5px) scale(1.01);
+      box-shadow: 0 28px 60px rgba(6, 30, 69, 0.52);
+    }
     .board-frame img { width: 100%; height: auto; display: block; border-radius: 8px; }
 
     .zoom-pill {
       position: absolute;
       bottom: 16px;
       right: 16px;
-      background: rgba(15, 23, 42, 0.84);
+      background: rgba(15, 23, 42, 0.85);
       color: #fff;
       font-size: 0.74rem;
       font-weight: 700;
-      padding: 0.3rem 0.7rem;
+      padding: 0.32rem 0.75rem;
       border-radius: 999px;
+      transition: transform 0.2s ease;
+    }
+    .board-frame:hover .zoom-pill, .vis-frame:hover .zoom-pill, .partners-box:hover .zoom-pill {
+      transform: scale(1.06);
+      background: var(--blue);
     }
 
-    /* Effet Scanner PET */
+    /* Scanner PET actif par défaut, balayage lent et espacé */
     .scan-beam {
-      display: none;
       position: absolute;
       left: 0; right: 0;
       height: 3px;
-      background: linear-gradient(90deg, transparent, #38BDF8, #fff, #38BDF8, transparent);
-      box-shadow: 0 0 18px 4px rgba(56, 189, 248, 0.85);
-      animation: scanMove 2.8s linear infinite;
+      background: linear-gradient(90deg, transparent, #38BDF8, #FFFFFF, #38BDF8, transparent);
+      box-shadow: 0 0 18px 4px rgba(56, 189, 248, 0.8);
+      opacity: 0;
+      animation: scanPulse 11s ease-in-out infinite;
       pointer-events: none;
     }
-    body.scanner-on .scan-beam { display: block; }
-    @keyframes scanMove { 0% { top: 0%; } 100% { top: 100%; } }
+
+    @keyframes scanPulse {
+      0%, 55% { top: 0%; opacity: 0; }
+      60% { top: 0%; opacity: 0.9; }
+      92% { top: 100%; opacity: 0.9; }
+      96%, 100% { top: 100%; opacity: 0; }
+    }
 
     /* Cartes Info Clé */
     .card {
       border-radius: 16px;
-      padding: 1.75rem;
+      padding: 1.8rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
     .white .card { background: var(--ice); border: 1px solid #D0E3FA; }
     .blue .card { background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.24); }
 
-    .kpi { font-size: 2.3rem; font-weight: 900; line-height: 1.05; margin-bottom: 0.25rem; }
+    .kpi { font-size: 2.35rem; font-weight: 900; line-height: 1.05; margin-bottom: 0.25rem; }
     .white .kpi { color: var(--blue); }
     .blue .kpi { color: #7DD3FC; }
 
-    .list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.85rem; font-size: 0.92rem; }
+    .list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; margin-top: 0.85rem; font-size: 0.93rem; }
     .list li { display: flex; gap: 0.55rem; align-items: flex-start; }
     .list li::before { content: "✦"; font-weight: 900; flex-shrink: 0; }
     .white .list li::before { color: var(--blue); }
@@ -269,10 +344,50 @@
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.25rem;
+      padding: 1.3rem;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .mini-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(30, 136, 229, 0.12);
     }
     .mini-box h4 { color: var(--blue-dark); font-size: 1rem; margin-bottom: 0.35rem; }
+
+    /* Grille Parties Prenantes Expertes */
+    .stakeholders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    @media (max-width: 960px) { .stakeholders-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .stakeholders-grid { grid-template-columns: 1fr; } }
+
+    .expert-card {
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 14px;
+      padding: 1.2rem;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .expert-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .expert-role {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #7DD3FC;
+      margin-bottom: 0.35rem;
+    }
+    .expert-person { margin-bottom: 0.55rem; }
+    .expert-person:last-child { margin-bottom: 0; }
+    .expert-person strong { display: block; font-size: 0.96rem; color: #fff; }
+    .expert-person span { font-size: 0.82rem; color: rgba(255, 255, 255, 0.86); display: block; line-height: 1.35; }
 
     .vis-frame {
       position: relative;
@@ -282,26 +397,49 @@
       box-shadow: 0 14px 35px rgba(15, 23, 42, 0.1);
       cursor: zoom-in;
       background: #fff;
+      transition: transform 0.3s ease;
     }
+    .vis-frame:hover { transform: translateY(-4px); }
     .vis-frame img { width: 100%; height: auto; display: block; }
 
-    /* Reveal au scroll */
-    .reveal { opacity: 0; transform: translateY(22px); transition: 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    /* Partenaires zoomables */
+    .partners-box {
+      position: relative;
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.35rem 1.6rem;
+      box-shadow: 0 14px 35px rgba(6, 30, 69, 0.35);
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+      margin-top: 2rem;
+    }
+    .partners-box:hover { transform: translateY(-3px) scale(1.005); }
+    .partners-box img { width: 100%; height: auto; display: block; }
 
-    /* Lightbox & Modale Rencontrer Laila */
+    /* Effets dynamiques au défilement */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Modales */
     .modal {
       position: fixed;
       inset: 0;
       z-index: 2000;
-      background: rgba(6, 30, 69, 0.92);
+      background: rgba(6, 30, 69, 0.93);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
     }
     .modal.open { display: flex; }
-    .modal-img { max-height: 86vh; max-width: 94vw; border: 3px solid #fff; border-radius: 8px; }
+    .modal-img { max-height: 88vh; max-width: 95vw; border: 3px solid #fff; border-radius: 10px; background: #fff; }
     .modal-card {
       background: #fff;
       color: var(--ink);
@@ -312,56 +450,81 @@
       box-shadow: 0 25px 60px rgba(0,0,0,0.5);
     }
 
-    footer { background: var(--blue-deep); color: rgba(255,255,255,0.75); text-align: center; padding: 1.75rem; font-size: 0.84rem; }
+    footer { background: var(--blue-deep); color: rgba(255,255,255,0.78); text-align: center; padding: 1.8rem; font-size: 0.84rem; }
   </style>
 </head>
 <body>
 
-  <!-- EN-TÊTE MÉDICAL & TRAJET CELLULAIRE -->
+  <!-- EN-TÊTE : LOGO + AGENDA 6 ÉTAPES + BARRE DE PROGRESSION MOLÉCULAIRE -->
   <div class="med-hud">
     <div class="nav-bar">
       <a href="#top" class="logo"><span class="a">&alpha;</span>Ken<span class="sub">MEDICAL</span></a>
-      <nav class="nav-links">
-        <a href="#bd1">01·Genèse</a>
-        <a href="#marche">Marché</a>
-        <a href="#bd2">02·Plateforme</a>
-        <a href="#molecule">50nm</a>
-        <a href="#bd3">03·Preuve</a>
-        <a href="#data">Résultats</a>
-        <a href="#bd4">04·Brevets</a>
-        <a href="#bd5">05·Jalons</a>
-        <a href="#exit">Exits</a>
-        <a href="#bd6">06·Bridge</a>
-        <a href="#team">Équipe</a>
+
+      <!-- Agenda réduit à 6 étapes au-dessus de la barre de progression -->
+      <nav class="agenda-steps" aria-label="Progression de la présentation">
+        <a href="#bd1" data-sec="bd1">1. Genèse</a>
+        <a href="#molecule" data-sec="molecule">2. Plateforme 50nm</a>
+        <a href="#data" data-sec="data">3. Preuve préclinique</a>
+        <a href="#bd4" data-sec="bd4">4. Brevets &amp; Jalons</a>
+        <a href="#bd6" data-sec="bd6">5. Financement</a>
+        <a href="#team" data-sec="team">6. Équipe &amp; Partenaires</a>
       </nav>
-      <div style="display:flex;gap:0.5rem;">
-        <button class="btn btn-scan" id="scan-btn" onclick="toggleScanner()">Scanner PET</button>
-        <button class="btn btn-primary" onclick="openContact()">Rencontrer Laila</button>
-      </div>
+
+      <button class="btn btn-laila-nav" onclick="openContact()">
+        Rencontrer Laila &rarr;
+      </button>
     </div>
 
+    <!-- Barre de progression avec Nanoparticule Cœur/Coquille -> Tumeur guérie -->
     <div class="vessel-track">
       <div class="vessel-inner">
-        <span class="vessel-status" id="hud-status">Injection IV · 0 %</span>
+        <span class="vessel-status" id="hud-status">Progression · 0 %</span>
         <div class="bloodstream">
           <div class="stream-fill" id="stream-fill"></div>
-          <div class="np-dot" id="np-dot" title="Nanoparticule Aken 50 nm"></div>
+          <!-- Nanoparticule 50nm (Coquille dorée, cœur bleu/vert, ligands en Y) -->
+          <div class="np-molecule" id="np-dot" title="Nanoparticule Aken 50 nm">
+            <svg viewBox="0 0 64 64" fill="none">
+              <!-- Ligands en Y autour de la coquille -->
+              <g stroke="#0284C7" stroke-width="2.6" stroke-linecap="round">
+                <path d="M32 12V6M32 6L28 2M32 6L36 2"/>
+                <path d="M32 52V58M32 58L28 62M32 58L36 62"/>
+                <path d="M12 32H6M6 32L2 28M6 32L2 36"/>
+                <path d="M52 32H58M58 32L62 28M58 32L62 36"/>
+                <path d="M18 18L13 13M13 13L9 14M13 13L14 9"/>
+                <path d="M46 46L51 51M51 51L55 50M51 51L50 55"/>
+                <path d="M46 18L51 13M51 13L50 9M51 13L55 14"/>
+                <path d="M18 46L13 51M13 51L14 55M13 51L9 50"/>
+              </g>
+              <!-- Coquille dorée -->
+              <circle cx="32" cy="32" r="19" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+              <!-- Cœur radioactif bleu/émeraude -->
+              <circle cx="32" cy="32" r="12" fill="#0EA5E9"/>
+              <circle cx="29" cy="29" r="3" fill="#34D399"/>
+              <circle cx="35" cy="34" r="2.5" fill="#BAE6FD"/>
+              <circle cx="34" cy="28" r="2" fill="#FFFFFF"/>
+            </svg>
+          </div>
         </div>
-        <div class="tumor-cell" id="tumor-cell" title="Cellule tumorale cible">TUMEUR</div>
+        <div class="tumor-badge" id="tumor-cell">Tumeur</div>
       </div>
     </div>
   </div>
 
-  <!-- SLIDE 0 : HERO (BLANC) -->
+  <!-- SLIDE 0 : PRÉSENTATION D'AKEN MEDICAL (BLANC) -->
   <section id="top" class="band white">
     <div class="container grid-2-1 reveal">
       <div>
-        <span class="eyebrow">Investor Deck · Décembre 2026 · Grand Prix i-Lab 2025</span>
-        <h1>La nouvelle génération de <span style="color:var(--blue);">radioligands thérapeutiques</span></h1>
-        <p style="font-size:1.05rem;color:var(--slate);margin-bottom:1.35rem;max-width:56ch;">
-          Une plateforme théranostique brevetée de <strong>50 nm</strong> délivrant une dose létale d'isotopes alpha au cœur des tumeurs solides réfractaires (ovaire, pancréas).
+        <span class="eyebrow">Biotech Oncologie · Montpellier &amp; Paris · Grand Prix i-Lab 2025</span>
+        <h1>Aken Medical : la <span style="color:var(--blue);">radiothérapie interne ciblée</span> de nouvelle génération</h1>
+        <p style="font-size:1.06rem;color:var(--slate);margin-bottom:1.35rem;max-width:58ch;">
+          <strong>Aken Medical</strong> développe une plateforme théranostique brevetée basée sur une <strong>nanoparticule cœur/coquille de 50 nm</strong> capable de délivrer une dose létale d'émetteurs alpha directement au cœur des tumeurs solides réfractaires (pancréas, ovaire), tout en visualisant le traitement en temps réel.
         </p>
-        <a href="#bd1" class="btn btn-primary" style="padding:0.7rem 1.3rem;">Commencer l'histoire &darr;</a>
+        <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
+          <a href="#bd1" class="btn btn-primary">Découvrir notre histoire &darr;</a>
+          <button class="btn" style="background:var(--ice);color:var(--blue-dark);border:1.5px solid var(--blue);padding:0.72rem 1.35rem;font-size:0.92rem;" onclick="openContact()">
+            Rencontrer Laila
+          </button>
+        </div>
       </div>
       <div class="card">
         <div class="boxes-2">
@@ -384,7 +547,7 @@
       </div>
       <div class="card">
         <span class="eyebrow">01 · La Genèse</span>
-        <h2>8 juillet 2022 : L'étincelle</h2>
+        <h2>Août 2022 : L'étincelle</h2>
         <div class="kpi">80 %</div>
         <div style="font-weight:700;margin-bottom:0.8rem;">des cancers de l'ovaire et du pancréas sont diagnostiqués au stade métastatique.</div>
         <ul class="list">
@@ -588,36 +751,102 @@
     </div>
   </section>
 
-  <!-- SLIDE FINALE : FOUNDING TEAM (.png) + PARTENAIRES (.png) + RENCONTRER LAILA (BLEU AKEN) -->
+  <!-- SLIDE FINALE : PARTIES PRENANTES EXPERTES + PHOTO TEAM + PARTENAIRES ZOOMABLES (BLEU AKEN) -->
   <section id="team" class="band blue">
     <div class="container reveal">
-      <div class="grid-1-2" style="margin-bottom:2.5rem;">
+      <div class="grid-1-2">
         <div class="card">
-          <span class="eyebrow">Founding Team &amp; Contact</span>
-          <h2>Une équipe pluridisciplinaire d'excellence</h2>
-          <p style="font-size:0.9rem;opacity:0.92;margin-bottom:1.1rem;">
-            <strong>Laila Quere, PhD</strong> (CEO) · <strong>Prof. Tijani Gharbi, PhD</strong> (CSO) · <strong>Jean-Pierre Pouget, PhD</strong> (INSERM) · <strong>Mikhael Bechelany, PhD</strong> (CNRS) · <strong>Prof. David Azria, MD-PhD</strong> (ICM) · <strong>Prof. Désirée Deandreis, MD-PhD</strong> (Gustave Roussy).
+          <span class="eyebrow">Leadership &amp; Gouvernance</span>
+          <h2>Un leadership expérimenté pour délivrer</h2>
+          <p style="font-size:0.93rem;opacity:0.92;margin-bottom:1.35rem;">
+            Une alliance unique entre pionniers des nanotechnologies, experts reconnus en radiobiologie/chimie et leaders cliniques internationaux en médecine nucléaire.
           </p>
-          <button class="btn" style="background:#fff;color:var(--blue-dark);padding:0.75rem 1.35rem;font-size:0.92rem;" onclick="openContact()">
+          <button class="btn btn-laila-xl" onclick="openContact()">
             Rencontrer Laila &rarr;
           </button>
         </div>
 
         <div class="vis-frame" style="border:3px solid rgba(255,255,255,0.35);" onclick="zoomImg('team.png')">
           <img src="team.png" alt="Founding Team Aken Medical" />
-          <span class="zoom-pill">Founding Team</span>
+          <span class="zoom-pill">Agrandir la photo</span>
         </div>
       </div>
 
-      <!-- PARTENAIRES EN BAS -->
-      <div style="background:#fff;border-radius:14px;padding:1.25rem 1.5rem;box-shadow:0 14px 35px rgba(6,30,69,0.35);">
-        <img src="partners.png" alt="Partenaires institutionnels et industriels Aken Medical" style="width:100%;height:auto;display:block;" />
+      <!-- CARACTÉRISTIQUES DES PARTIES PRENANTES EXPERTES -->
+      <div class="stakeholders-grid">
+        <div class="expert-card">
+          <div class="expert-role">Direction Exécutive</div>
+          <div class="expert-person">
+            <strong>Laila Quere, PhD — CEO &amp; Co-Fondatrice</strong>
+            <span>10+ ans en stratégie et management R&amp;D</span>
+          </div>
+          <div class="expert-person">
+            <strong>Prof. Tijani Gharbi, PhD — CSO &amp; Co-Fondateur</strong>
+            <span>Pionnier des nanotechnologies (40+ ans d'expertise)</span>
+          </div>
+        </div>
+
+        <div class="expert-card">
+          <div class="expert-role">Médical &amp; Clinique (KOL)</div>
+          <div class="expert-person">
+            <strong>Prof. David Azria, MD-PhD — Co-Fondateur</strong>
+            <span>KOL Oncologie Radiothérapie (ICM Montpellier)</span>
+          </div>
+          <div class="expert-person">
+            <strong>Prof. Désirée Deandreis, MD-PhD</strong>
+            <span>KOL Médecine Nucléaire (Gustave Roussy)</span>
+          </div>
+        </div>
+
+        <div class="expert-card">
+          <div class="expert-role">Conseil Scientifique &amp; R&amp;D</div>
+          <div class="expert-person">
+            <strong>Jean-Pierre Pouget, PhD — Co-Fondateur</strong>
+            <span>Expert Radiobiologie (Directeur de recherche INSERM)</span>
+          </div>
+          <div class="expert-person">
+            <strong>Mikhael Bechelany, PhD — Co-Fondateur</strong>
+            <span>Expert Chimie des matériaux (Directeur de recherche CNRS)</span>
+          </div>
+        </div>
+
+        <div class="expert-card">
+          <div class="expert-role">Business &amp; Accès Marché</div>
+          <div class="expert-person">
+            <strong>John Brown, MBA — Business Advisor</strong>
+            <span>Marché américain, finance &amp; partenariats biotech</span>
+          </div>
+          <div class="expert-person">
+            <strong>Laura Ravasi, MD-PhD — Strategic Advisor</strong>
+            <span>Ex-Novartis, accès au marché des radioligands (RLT)</span>
+          </div>
+        </div>
+
+        <div class="expert-card" style="grid-column: span 2;">
+          <div class="expert-role">Équipe Opérationnelle R&amp;D</div>
+          <div class="boxes-2" style="gap:0.75rem;">
+            <div class="expert-person">
+              <strong>Fida Tanos, PhD</strong>
+              <span>Chercheuse en Chimie &amp; Formulation nanoparticulaire</span>
+            </div>
+            <div class="expert-person">
+              <strong>Sarah Braga-Cohen, PhD</strong>
+              <span>Chercheuse en Radiobiologie &amp; Évaluation préclinique</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARTENAIRES ZOOMABLES EN BAS -->
+      <div class="partners-box" onclick="zoomImg('partners.png')">
+        <img src="partners.png" alt="Partenaires institutionnels et industriels Aken Medical" />
+        <span class="zoom-pill">Zoom Partenaires</span>
       </div>
     </div>
   </section>
 
   <footer>
-    <strong>Aken Medical</strong> — Next-Generation Therapeutic Radioligands · Montpellier &amp; Paris · laila.quere@akenmedical.com
+    <strong>Aken Medical</strong> — Radioligands Thérapeutiques de Nouvelle Génération · Montpellier &amp; Paris · laila.quere@akenmedical.com
   </footer>
 
   <!-- MODALE ZOOM IMAGE -->
@@ -628,17 +857,17 @@
   <!-- MODALE RENCONTRER LAILA -->
   <div class="modal" id="contact-modal" onclick="if(event.target===this) this.classList.remove('open')">
     <div class="modal-card">
-      <span class="eyebrow" style="background:rgba(30,136,229,0.1);color:var(--blue);">Contact Investisseurs</span>
-      <h3 style="font-size:1.4rem;margin-bottom:0.35rem;">Laila Quere, PhD</h3>
+      <span class="eyebrow" style="background:rgba(30,136,229,0.1);color:var(--blue);">Échanger avec Aken Medical</span>
+      <h3 style="font-size:1.45rem;margin-bottom:0.35rem;">Laila Quere, PhD</h3>
       <p style="color:var(--slate);font-size:0.9rem;margin-bottom:1.25rem;">CEO &amp; Co-Fondatrice — Tour relais BSA AIR (500 k€ – 1 M€)</p>
       <div style="display:flex;flex-direction:column;gap:0.65rem;">
-        <a href="mailto:laila.quere@akenmedical.com?subject=Rencontre%20Investisseur%20-%20Aken%20Medical" class="btn btn-primary" style="justify-content:center;padding:0.75rem;">
+        <a href="mailto:laila.quere@akenmedical.com?subject=Rencontre%20-%20Aken%20Medical" class="btn btn-primary" style="padding:0.8rem;">
           Envoyer un email : laila.quere@akenmedical.com
         </a>
-        <a href="https://www.akenmedical.com" target="_blank" rel="noopener" class="btn btn-scan" style="justify-content:center;padding:0.7rem;">
+        <a href="https://www.akenmedical.com" target="_blank" rel="noopener" class="btn" style="background:var(--ice);color:var(--blue-dark);border:1px solid #BFDBFE;padding:0.75rem;">
           Visiter www.akenmedical.com
         </a>
-        <button class="btn" style="background:#F1F5F9;color:var(--slate);justify-content:center;margin-top:0.35rem;" onclick="document.getElementById('contact-modal').classList.remove('open')">
+        <button class="btn" style="background:#F1F5F9;color:var(--slate);margin-top:0.35rem;padding:0.65rem;" onclick="document.getElementById('contact-modal').classList.remove('open')">
           Fermer
         </button>
       </div>
@@ -646,10 +875,10 @@
   </div>
 
   <script>
-    // 1. Barre de progression calibrée pour atteindre 100% au milieu de la dernière slide (#team)
+    // 1. Barre de progression moléculaire -> Tumeur guérie au milieu de la dernière slide
     function updateMedProgress() {
       const teamEl = document.getElementById('team');
-      const targetScroll = teamEl.offsetTop + (teamEl.offsetHeight * 0.45) - (window.innerHeight * 0.5);
+      const targetScroll = teamEl.offsetTop + (teamEl.offsetHeight * 0.42) - (window.innerHeight * 0.5);
       const raw = targetScroll > 0 ? (window.scrollY / targetScroll) * 100 : 100;
       const pct = Math.min(100, Math.max(0, Math.round(raw)));
 
@@ -659,15 +888,15 @@
       const status = document.getElementById('hud-status');
       const tumor = document.getElementById('tumor-cell');
       if (pct >= 100) {
-        status.textContent = 'CIBLE ATTEINTE · 100 %';
-        status.style.color = '#0284C7';
-        tumor.classList.add('destroyed');
-        tumor.textContent = '225Ac';
+        status.textContent = 'Ciblage accompli · 100 %';
+        status.style.color = '#059669';
+        tumor.classList.add('cured');
+        tumor.textContent = 'Tumeur guérie';
       } else {
-        status.textContent = `Ciblage tumoral · ${pct} %`;
+        status.textContent = `Trajet nanoparticule · ${pct} %`;
         status.style.color = '#0D47A1';
-        tumor.classList.remove('destroyed');
-        tumor.textContent = 'TUMEUR';
+        tumor.classList.remove('cured');
+        tumor.textContent = 'Tumeur';
       }
     }
 
@@ -675,18 +904,30 @@
     window.addEventListener('resize', updateMedProgress);
     updateMedProgress();
 
-    // 2. Animations au défilement
+    // 2. Animations dynamiques au défilement + surbrillance de l'étape active de l'agenda
     const obs = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-    // 3. Scanner PET & Modales
-    function toggleScanner() {
-      document.body.classList.toggle('scanner-on');
-      document.getElementById('scan-btn').classList.toggle('active');
-    }
+    const navLinks = document.querySelectorAll('.agenda-steps a');
+    const secIds = ['bd1', 'molecule', 'data', 'bd4', 'bd6', 'team'];
+    window.addEventListener('scroll', () => {
+      let current = '';
+      secIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 220) current = id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.dataset.sec === current);
+      });
+    }, { passive: true });
 
+    // 3. Modales Zoom & Contact
     function zoomImg(src) {
       document.getElementById('modal-img').src = src;
       document.getElementById('img-modal').classList.add('open');
